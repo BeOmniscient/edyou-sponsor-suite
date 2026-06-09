@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EDYOU — Investment Deck (Confidential)</title>
+<meta name="description" content="EDYOU — The Verified College Creator Economy. Confidential investor deck.">
+<link rel="stylesheet" href="assets/brand.css">
+<style>
+  /* ============ DECK MECHANICS ONLY ============ */
+  html, body { height: 100%; }
+  body { overflow: hidden; }
+
+  .deck {
+    height: 100vh;
+    overflow-y: scroll;
+    scroll-snap-type: y mandatory;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+  }
+  .slide {
+    min-height: 100vh;
+    scroll-snap-align: start;
+    display: flex;
+    align-items: center;
+    position: relative;
+    padding: clamp(48px, 7vh, 96px) 0;
+  }
+  .slide .wrap { width: 100%; }
+
+  /* slide eyebrow + index marker */
+  .slide__tag {
+    display: flex; align-items: baseline; gap: 14px; margin-bottom: clamp(18px, 3vh, 30px);
+  }
+  .slide__no {
+    font-family: var(--display); color: rgba(196,168,255,.20);
+    font-size: clamp(2.2rem, 5vw, 3.4rem); line-height: .8;
+  }
+
+  /* progress bar */
+  .progress {
+    position: fixed; top: 0; left: 0; height: 3px; width: 0%;
+    background: var(--grad-brand); z-index: 90;
+    box-shadow: 0 0 16px rgba(168,85,247,.7);
+    transition: width .25s ease;
+  }
+
+  /* counter */
+  .counter {
+    position: fixed; bottom: 20px; right: 22px; z-index: 90;
+    font-family: var(--head); font-weight: 800; font-size: .9rem;
+    letter-spacing: .06em; color: var(--fog);
+    background: rgba(7,6,13,.65); border: 1px solid var(--line);
+    padding: .45em .9em; border-radius: 999px; backdrop-filter: blur(10px);
+  }
+  .counter b { color: var(--white); }
+  .counter .sep { color: var(--faint); margin: 0 .2em; }
+
+  /* prev/next chevrons */
+  .navchev {
+    position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%);
+    z-index: 90; display: flex; gap: 10px;
+  }
+  .navchev button {
+    width: 42px; height: 42px; border-radius: 50%;
+    background: rgba(13,11,24,.7); border: 1px solid var(--line-strong);
+    color: var(--violet-hi); display: grid; place-items: center;
+    backdrop-filter: blur(10px); transition: all .18s ease;
+  }
+  .navchev button:hover { background: var(--grad-brand-soft); border-color: var(--violet); color: var(--white); transform: translateY(-2px); }
+  .navchev button:disabled { opacity: .3; cursor: default; transform: none; }
+
+  /* scroll hint (slide 1 only) */
+  .hint {
+    position: absolute; bottom: clamp(70px, 10vh, 110px); left: 50%; transform: translateX(-50%);
+    font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted);
+    display: flex; align-items: center; gap: 10px; animation: bob 2.2s ease-in-out infinite;
+  }
+  @keyframes bob { 0%,100%{ transform: translate(-50%,0);} 50%{ transform: translate(-50%,7px);} }
+
+  /* confidential ribbon */
+  .confid {
+    position: fixed; bottom: 20px; left: 22px; z-index: 90;
+    font-size: .68rem; letter-spacing: .12em; text-transform: uppercase; color: var(--faint);
+  }
+
+  /* slide-specific helpers */
+  .bigstat { font-family: var(--display); line-height: .9; color: var(--white);
+    font-size: clamp(3rem, 9vw, 7rem); }
+  .stack-sm { display: grid; gap: 10px; }
+  .panel {
+    background: var(--grad-panel); border: 1px solid var(--line);
+    border-radius: var(--r-lg); padding: clamp(20px, 2.6vw, 30px); backdrop-filter: blur(8px);
+  }
+  .flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .flow__step { position: relative; }
+  .flow__step .step-n {
+    font-family: var(--head); font-weight: 900; font-size: .8rem; color: var(--violet-hi);
+    letter-spacing: .14em;
+  }
+  .flow__arrow { color: var(--faint); display: grid; place-items: center; }
+  @media (max-width: 760px){ .flow { grid-template-columns: 1fr 1fr; } }
+
+  .lbl-beta {
+    display: inline-block; font-size: .62rem; font-weight: 800; letter-spacing: .12em;
+    text-transform: uppercase; color: var(--warn);
+    border: 1px solid rgba(251,191,36,.4); border-radius: 999px; padding: .15em .6em;
+    margin-left: .4em; vertical-align: middle;
+  }
+  .lbl-pipe {
+    display: inline-block; font-size: .62rem; font-weight: 800; letter-spacing: .12em;
+    text-transform: uppercase; color: var(--violet-hi);
+    border: 1px solid var(--line-strong); border-radius: 999px; padding: .15em .6em;
+    margin-left: .4em; vertical-align: middle;
+  }
+
+  .rev { display: grid; gap: 16px; }
+  .rev__row { display: grid; grid-template-columns: 46px 1fr auto; gap: 16px; align-items: center;
+    padding: 16px 20px; background: var(--grad-panel); border: 1px solid var(--line); border-radius: var(--r); }
+  .rev__row .n { font-family: var(--head); font-weight: 900; color: var(--violet-hi); font-size: 1.1rem; }
+  .rev__row h4 { color: var(--white); font-family: var(--head); font-weight: 800; font-size: 1.02rem; }
+  .rev__row p { color: var(--muted); font-size: .86rem; margin-top: 2px; }
+  .rev__row .amt { font-family: var(--display); color: var(--white); font-size: clamp(1.2rem,2.4vw,1.7rem); white-space: nowrap; }
+  @media (max-width: 640px){ .rev__row { grid-template-columns: 36px 1fr; } .rev__row .amt { grid-column: 2; } }
+
+  .steps-path { display: flex; flex-wrap: wrap; gap: 12px; }
+  .steps-path .stage {
+    flex: 1 1 160px; padding: 18px 20px; border-radius: var(--r);
+    background: var(--grad-panel); border: 1px solid var(--line); position: relative;
+  }
+  .steps-path .stage .yr { font-size: .72rem; letter-spacing: .1em; color: var(--violet-hi); font-weight: 800; text-transform: uppercase; }
+  .steps-path .stage h4 { color: var(--white); font-family: var(--head); font-weight: 800; margin-top: 6px; }
+  .steps-path .stage--now { border-color: var(--line-strong); box-shadow: var(--glow-violet); }
+
+  .iconrow { display: grid; gap: 10px; }
+  .iconrow li { display: flex; gap: 12px; align-items: flex-start; color: var(--fog); font-size: .96rem; }
+  .iconrow svg { flex: none; color: var(--violet-hi); margin-top: 2px; }
+
+  .why-grid { display: grid; grid-template-columns: repeat(5,1fr); gap: 14px; }
+  @media (max-width: 900px){ .why-grid { grid-template-columns: repeat(2,1fr); } }
+  @media (max-width: 520px){ .why-grid { grid-template-columns: 1fr; } }
+
+  .feed-card { padding: 12px 14px; border-radius: 14px; background: rgba(255,255,255,.04); border: 1px solid var(--line); }
+  .feed-card .top { display:flex; align-items:center; gap:10px; }
+  .feed-card .av { width: 30px; height: 30px; border-radius: 50%; background: var(--grad-brand); flex:none; }
+  .feed-card .nm { font-weight:700; color: var(--white); font-size: .82rem; }
+  .feed-card .hd { font-size: .68rem; color: var(--muted); }
+  .feed-card .body { margin-top: 10px; height: 78px; border-radius: 10px; background: var(--grad-brand-soft); border:1px solid var(--line); display:grid; place-items:center; color: var(--violet-hi); }
+
+  /* creator ladder + money flow (investor education slides) */
+  .rung { display:grid; grid-template-columns:1fr auto; gap:14px; align-items:center;
+    padding:13px 18px; background: var(--grad-panel); border:1px solid var(--line); border-radius: var(--r); }
+  .rung h4 { color: var(--white); font-family: var(--head); font-weight:800; font-size:.98rem; }
+  .rung p { color: var(--muted); font-size:.82rem; margin-top:2px; }
+  .rung .pct { font-family: var(--head); font-weight:900; color: var(--violet-hi); font-size:.9rem; white-space:nowrap; }
+  .rung--edyou { border-color: var(--line-strong); box-shadow: var(--glow-violet); }
+  .rung.zone { position:relative; }
+  .zone-flag { font-size:.6rem; font-weight:800; letter-spacing:.12em; text-transform:uppercase;
+    color: var(--violet-hi); border:1px solid var(--line-strong); border-radius:999px; padding:.12em .5em; margin-left:.5em; }
+
+  .moneyflow { display:grid; grid-template-columns: 1fr auto 1.25fr auto 1fr; gap:14px; align-items:stretch; }
+  .mf-node { background: var(--grad-panel); border:1px solid var(--line); border-radius: var(--r-lg);
+    padding: clamp(18px,2.4vw,26px); text-align:center; display:flex; flex-direction:column; justify-content:center; }
+  .mf-node .mf-k { font-family: var(--display); color: var(--white); font-size: clamp(1.6rem,3.4vw,2.4rem); line-height:1; }
+  .mf-node .mf-l { color: var(--muted); font-size:.84rem; margin-top:8px; }
+  .mf-node .mf-h { font-family: var(--head); font-weight:800; color: var(--white); letter-spacing:.02em; }
+  .mf-node--edyou { border-color: var(--line-strong); box-shadow: var(--glow-violet); background: var(--grad-brand-soft); }
+  .mf-arrow { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px;
+    font-family: var(--head); font-weight:800; font-size:.66rem; letter-spacing:.06em; text-transform:uppercase;
+    color: var(--violet-hi); text-align:center; white-space:nowrap; }
+  .mf-arrow svg { color: var(--violet-2); }
+  @media (max-width: 860px){
+    .moneyflow { grid-template-columns: 1fr; }
+    .mf-arrow { flex-direction:row; }
+    .mf-arrow svg { transform: rotate(90deg); }
+  }
+
+  @media print {
+    body { overflow: visible; }
+    .deck { height: auto; overflow: visible; display: block; }
+    .slide { min-height: 0; height: auto; page-break-after: always; break-after: page; padding: 28px 0; display: block; }
+    .slide:last-child { page-break-after: auto; }
+    .progress, .counter, .navchev, .confid, .hint { display: none !important; }
+    .slide__no { color: rgba(139,92,246,.4); }
+  }
+  @media (max-width: 600px){
+    .navchev { bottom: 64px; }
+    .counter { bottom: 64px; }
+    .confid { bottom: 64px; }
+  }
+</style>
+</head>
+<body class="bg-aurora">
+
+<div class="progress" id="progress"></div>
+
+<div class="deck" id="deck">
+
+  <!-- ============ 1 · TITLE ============ -->
+  <section class="slide" data-title="Title">
+    <div class="wrap center">
+      <div class="logo" style="font-size: clamp(3.4rem,12vw,8rem); letter-spacing:-.03em; margin-bottom:.2em;">ED<span class="you">YOU</span></div>
+      <p class="eyebrow" style="justify-content:center; margin-bottom:18px;">The Verified College Creator Economy</p>
+      <h1 class="display display-lg grad" style="max-width:18ch; margin-inline:auto;">America's Top College Creator</h1>
+      <div class="flex aic wrapf" style="gap:14px; justify-content:center; margin-top:30px;">
+        <span class="pill">Florida Launch 2026</span>
+        <span class="pill">Verified · Safe · Ranked · Paid</span>
+      </div>
+      <p class="muted" style="margin-top:28px; letter-spacing:.04em;">Confidential investor deck &nbsp;·&nbsp; <b style="color:var(--fog)">david@edyouapp.com</b> &nbsp;·&nbsp; edyou.com</p>
+    </div>
+    <div class="hint no-print">
+      <span>Scroll or use arrow keys</span>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>
+    </div>
+  </section>
+
+  <!-- ============ 2 · THE PROBLEM ============ -->
+  <section class="slide" data-title="The Problem">
+    <div class="wrap">
+      <div class="slide__tag"><span class="slide__no">02</span><span class="eyebrow">The Problem</span></div>
+      <h2 class="display display-md" style="max-width:24ch;">Gen Z wants to be creators. <span class="grad">The system wasn't built for them.</span></h2>
+      <div class="grid g-2 mt-l" style="align-items:start;">
+        <div class="panel">
+          <h3 style="margin-bottom:14px;">For students</h3>
+          <ul class="checks" style="gap:10px;">
+            <li>No clear path from nano → micro → macro creator.</li>
+            <li>Platforms are anonymous, unsafe, not built for students.</li>
+            <li>No reliable income; hard to get discovered or paid.</li>
+            <li>Fragmented across TikTok, IG, Discord, Fizz.</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h3 style="margin-bottom:14px;">For brands</h3>
+          <ul class="checks" style="gap:10px;">
+            <li>80% of brands struggle to find authentic Gen Z creators.</li>
+            <li>Campaigns don't scale across thousands of student creators.</li>
+            <li>No verified, brand-safe environment to activate on campus.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="statbar mt-l">
+        <div class="stat"><span class="stat__num grad">57%</span><span class="stat__label">of students want to be paid creators</span></div>
+        <div class="stat"><span class="stat__num grad">&lt;1%</span><span class="stat__label">of nano creators earn full-time income</span></div>
+        <div class="stat"><span class="stat__num grad">80%</span><span class="stat__label">of brands can't find authentic Gen Z creators</span></div>
+        <div class="stat"><span class="stat__num grad">0</span><span class="stat__label">platforms built verified-first for campus</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 3 · THE MARKET ============ -->
+  <section class="slide" data-title="The Market">
+    <div class="wrap">
+      <div class="slide__tag"><span class="slide__no">03</span><span class="eyebrow">The Market</span></div>
+      <h2 class="display display-md" style="max-width:22ch;">A generation-defining <span class="grad">category, opening now.</span></h2>
+      <div class="grid g-3 mt-l">
+        <div class="panel center">
+          <div class="bigstat grad">20M+</div>
+          <p class="stat__label mt-s">U.S. college students</p>
+        </div>
+        <div class="panel center">
+          <div class="bigstat grad">200M+</div>
+          <p class="stat__label mt-s">Gen Z globally</p>
+        </div>
+        <div class="panel center">
+          <div class="bigstat grad">$250B+</div>
+          <p class="stat__label mt-s">Creator economy by 2027</p>
+        </div>
+      </div>
+      <div class="panel mt-l">
+        <p class="tag" style="margin-bottom:16px;">Gen Z by the numbers</p>
+        <div class="statbar">
+          <div class="stat"><span class="stat__num">93%</span><span class="stat__label">use social daily</span></div>
+          <div class="stat"><span class="stat__num">70%</span><span class="stat__label">prefer video</span></div>
+          <div class="stat"><span class="stat__num">80%</span><span class="stat__label">trust peers over brands</span></div>
+          <div class="stat"><span class="stat__num">$360B</span><span class="stat__label">U.S. spending power</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 4 · UNDERSTANDING THE CREATOR ECONOMY ============ -->
+  <section class="slide" data-title="Understanding the Creator Economy">
+    <div class="wrap">
+      <div class="slide__tag"><span class="slide__no">04</span><span class="eyebrow">Creator Economy 101 · for investors</span></div>
+      <h2 class="display display-md" style="max-width:24ch;">It's not content. <span class="grad">It's a $250B+ labor market.</span></h2>
+      <p class="lead mt">50M+ people now earn from creating online — a professionalizing workforce, not a hobby. The value isn't with the celebrities; it's with the millions of small, trusted creators brands are racing to reach. That's exactly who lives on a college campus.</p>
+      <div class="split mt-l" style="align-items:start;">
+        <div class="panel">
+          <p class="tag" style="margin-bottom:16px;">The creator ladder — where trust &amp; budgets actually sit</p>
+          <div class="stack-sm">
+            <div class="rung"><span><h4>Mega — 1M+</h4><p>Celebrities. Expensive, low trust.</p></span><span class="pct">~0.5%</span></div>
+            <div class="rung"><span><h4>Macro — 100K–1M</h4><p>Broad reach, fading authenticity.</p></span><span class="pct">~3%</span></div>
+            <div class="rung rung--edyou zone"><span><h4>Micro — 10K–100K <span class="zone-flag">EDYOU zone</span></h4><p>Affordable, scalable, high ROI.</p></span><span class="pct">~17%</span></div>
+            <div class="rung rung--edyou zone"><span><h4>Nano — 1K–10K <span class="zone-flag">EDYOU zone</span></h4><p>Highest trust &amp; engagement.</p></span><span class="pct">~73%</span></div>
+            <div class="rung"><span><h4>Audience</h4><p>The next creators.</p></span><span class="pct">—</span></div>
+          </div>
+          <p class="note mt">~90% of creators are nano/micro — and that's where brand budgets are moving for authenticity and ROI.</p>
+        </div>
+        <div>
+          <div class="panel">
+            <p class="tag" style="margin-bottom:14px;">Why college creators specifically</p>
+            <ul class="checks" style="gap:13px;">
+              <li><b style="color:var(--white)">Most-trusted tier</b> — 80% of Gen Z trust peers over brands; campus creators <i>are</i> the peers.</li>
+              <li><b style="color:var(--white)">Hyper-local</b> — every campus is its own market a brand can target store-by-store.</li>
+              <li><b style="color:var(--white)">Brand-safe &amp; verifiable</b> — .edu identity solves brands' #1 fear.</li>
+            </ul>
+          </div>
+          <div class="panel mt card--glow">
+            <div class="bigstat grad" style="font-size:clamp(2.2rem,5vw,3.4rem);">~4%</div>
+            <p class="stat__label mt-s">of creators earn enough to go full-time today. The other 96% are missing the infrastructure to get discovered, ranked, and paid — the gap EDYOU fills.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 5 · HOW CREATORS MAKE MONEY ============ -->
+  <section class="slide" data-title="How Creators Make Money">
+    <div class="wrap">
+      <div class="slide__tag"><span class="slide__no">05</span><span class="eyebrow">How Money Is Made · the creator side</span></div>
+      <h2 class="display display-md">How a creator <span class="grad">actually gets paid.</span></h2>
+      <p class="lead mt">Six income streams power the creator economy. Today they're scattered, inconsistent, and gatekept — most students can't reliably access a single one.</p>
+      <div class="split mt-l" style="align-items:start;">
+        <div class="rev">
+          <div class="rev__row" style="grid-template-columns:46px 1fr auto;"><span class="n">1</span><span><h4>Brand deals &amp; sponsorships</h4><p>Brands pay creators directly. The biggest bucket.</p></span><span class="brandchip">~70% of creator income</span></div>
+          <div class="rev__row" style="grid-template-columns:46px 1fr auto;"><span class="n">2</span><span><h4>Platform payouts / creator funds</h4><p>Platforms pay per view. Volatile and low.</p></span><span class="brandchip">Platforms pay</span></div>
+          <div class="rev__row" style="grid-template-columns:46px 1fr auto;"><span class="n">3</span><span><h4>Affiliate &amp; social commerce</h4><p>A cut of the sales a creator drives.</p></span><span class="brandchip">% of sales</span></div>
+          <div class="rev__row" style="grid-template-columns:46px 1fr auto;"><span class="n">4</span><span><h4>Tips &amp; fan funding</h4><p>Fans pay creators directly.</p></span><span class="brandchip">Fans pay</span></div>
+          <div class="rev__row" style="grid-template-columns:46px 1fr auto;"><span class="n">5</span><span><h4>UGC &amp; content licensing</h4><p>Brands pay creators to make content they reuse.</p></span><span class="brandchip">Brands pay</span></div>
+          <div class="rev__row" style="grid-template-columns:46px 1fr auto;"><span class="n">6</span><span><h4>Competitions, stipends &amp; ambassadors</h4><p>Structured, recurring programs.</p></span><span class="brandchip">Programs pay</span></div>
+        </div>
+        <div class="panel card--glow">
+          <p class="tag" style="margin-bottom:14px;">The missing layer</p>
+          <ul class="checks" style="gap:12px;">
+            <li>Income is <b style="color:var(--white)">fragmented</b> across six channels and five apps.</li>
+            <li>Access is <b style="color:var(--white)">relationship-driven and gatekept</b>.</li>
+            <li><b style="color:var(--white)">&lt;1%</b> of nano creators earn full-time income.</li>
+            <li>No system to <b style="color:var(--white)">discover → verify → rank → pay</b> campus creators.</li>
+          </ul>
+          <p class="lead mt" style="font-size:1.02rem;">EDYOU is that layer — and it <span class="grad">monetizes every one of these streams.</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 6 · THE SOLUTION ============ -->
+  <section class="slide" data-title="The Solution — EDYOU">
+    <div class="wrap">
+      <div class="slide__tag"><span class="slide__no">06</span><span class="eyebrow">The Solution</span></div>
+      <div class="split">
+        <div>
+          <h2 class="display display-md">The first verified <span class="grad">.edu-only</span> creator economy.</h2>
+          <p class="lead mt">Four actions turn a student into a paid creator — inside one safe, verified network.</p>
+          <div class="flow mt-l">
+            <div class="flow__step panel" style="padding:18px;">
+              <div class="step-n">01</div>
+              <h3 style="margin:8px 0 4px;">Create</h3>
+              <p class="muted" style="font-size:.84rem;">Post authentically, .edu verified.</p>
+            </div>
+            <div class="flow__step panel" style="padding:18px;">
+              <div class="step-n">02</div>
+              <h3 style="margin:8px 0 4px;">Rank</h3>
+              <p class="muted" style="font-size:.84rem;">Campus + national leaderboards.</p>
+            </div>
+            <div class="flow__step panel" style="padding:18px;">
+              <div class="step-n">03</div>
+              <h3 style="margin:8px 0 4px;">Win</h3>
+              <p class="muted" style="font-size:.84rem;">Contracts, prizes, paid gigs.</p>
+            </div>
+            <div class="flow__step panel" style="padding:18px;">
+              <div class="step-n">04</div>
+              <h3 style="margin:8px 0 4px;">Get Hired</h3>
+              <p class="muted" style="font-size:.84rem;">Brands recruit top creators.</p>
+            </div>
+          </div>
+          <p class="note mt">Safe &amp; positive: no screenshots, no hate, verified community.</p>
+        </div>
+        <div class="center">
+          <div class="phone" style="margin-inline:auto;">
+            <div class="phone__screen" style="padding:46px 14px 14px;">
+              <div class="flex aic jcsb" style="padding:0 4px 12px;">
+                <span class="logo" style="font-size:1.1rem;">ED<span class="you">YOU</span></span>
+                <span class="tag">CAMPUS</span>
+              </div>
+              <div class="lb">
+                <div class="lb__row"><span class="lb__rank">1</span><span class="lb__av"></span><span><span class="lb__name">@maya.creates</span><br><span class="lb__meta">UF · Lifestyle</span></span><span class="lb__score">9,840</span></div>
+                <div class="lb__row"><span class="lb__rank">2</span><span class="lb__av"></span><span><span class="lb__name">@deon.fit</span><br><span class="lb__meta">FSU · Fitness</span></span><span class="lb__score">9,210</span></div>
+                <div class="lb__row"><span class="lb__rank">3</span><span class="lb__av"></span><span><span class="lb__name">@tay.eats</span><br><span class="lb__meta">UM · Food</span></span><span class="lb__score">8,775</span></div>
+              </div>
+              <div class="feed-card" style="margin-top:12px;">
+                <div class="top"><span class="av"></span><span><span class="nm">Brand Contract</span><br><span class="hd">QSR Campus Program · paid</span></span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 5 · WHY WE WIN ============ -->
+  <section class="slide" data-title="Why We Win">
+    <div class="wrap">
+      <div class="slide__tag"><span class="slide__no">07</span><span class="eyebrow">Why We Win</span></div>
+      <h2 class="display display-md" style="max-width:22ch;">Built for what no one else <span class="grad">built for students.</span></h2>
+      <div class="panel mt-l" style="overflow-x:auto;">
+        <table class="cmp">
+          <thead>
+            <tr>
+              <th>Feature</th>
+              <th class="own">EDYOU</th>
+              <th>TikTok</th>
+              <th>Instagram</th>
+              <th>Discord</th>
+              <th>Fizz</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Verified .edu identity</td><td class="own yes">✓</td><td class="no">✗</td><td class="no">✗</td><td class="no">✗</td><td class="no">✗</td></tr>
+            <tr><td>Campus communities</td><td class="own yes">✓</td><td class="no">✗</td><td class="no">✗</td><td class="no">✗</td><td class="yes">✓</td></tr>
+            <tr><td>Creator leaderboards</td><td class="own yes">✓</td><td class="no">✗</td><td class="no">✗</td><td class="no">✗</td><td class="no">✗</td></tr>
+            <tr><td>Brand opportunities built-in</td><td class="own yes">✓</td><td class="no">✗</td><td class="no">✗</td><td class="no">✗</td><td class="no">✗</td></tr>
+            <tr><td>Monetization built-in</td><td class="own yes">✓</td><td class="no">✗</td><td class="no">✗</td><td class="no">✗</td><td class="no">✗</td></tr>
+            <tr><td>Student safety first</td><td class="own yes">✓</td><td class="no">✗</td><td class="no">✗</td><td class="no">✗</td><td class="no">✗</td></tr>
+            <tr><td>Clear path to get paid</td><td class="own yes">✓</td><td class="no">✗</td><td class="no">✗</td><td class="no">✗</td><td class="no">✗</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="flex wrapf gap mt" style="gap:10px 26px;">
+        <span class="brandchip">Verified, real students</span>
+        <span class="brandchip">A career path, not just a feed</span>
+        <span class="brandchip">Safe by design</span>
+        <span class="brandchip">Brands &amp; creators in one network</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 6 · GO-TO-MARKET ============ -->
+  <section class="slide" data-title="Go-To-Market — Florida First">
+    <div class="wrap">
+      <div class="slide__tag"><span class="slide__no">08</span><span class="eyebrow">Go-To-Market</span></div>
+      <h2 class="display display-md">Florida first. <span class="grad">Then everywhere.</span></h2>
+      <div class="grid g-2 mt-l" style="align-items:start;">
+        <div class="panel">
+          <p class="tag" style="margin-bottom:14px;">Launch sequence</p>
+          <ul class="checks" style="gap:12px;">
+            <li><b style="color:var(--white)">Sept 2026 soft launch</b> — 10 flagship campuses.</li>
+            <li>App-wide rollout across <b style="color:var(--white)">85+ Florida schools</b> · 1.2M students.</li>
+            <li>Pepsi Florida Creator Challenge — $250K prize pool <span class="lbl-pipe">Launch program</span></li>
+            <li>Domino's Campus Creator Program — monthly contracts <span class="lbl-pipe">Launch program</span></li>
+            <li>Top 100 Creator Program announced.</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <p class="tag" style="margin-bottom:14px;">Expansion path</p>
+          <div class="steps-path">
+            <div class="stage stage--now"><div class="yr">2026</div><h4>Florida</h4><p class="muted" style="font-size:.82rem;margin-top:4px;">85+ schools, one network.</p></div>
+            <div class="stage"><div class="yr">2026–27</div><h4>SEC States</h4><p class="muted" style="font-size:.82rem;margin-top:4px;">Regional creator culture.</p></div>
+            <div class="stage"><div class="yr">2027–28</div><h4>National</h4><p class="muted" style="font-size:.82rem;margin-top:4px;">200+ colleges.</p></div>
+            <div class="stage"><div class="yr">2028+</div><h4>Global</h4><p class="muted" style="font-size:.82rem;margin-top:4px;">200M+ Gen Z.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 7 · REVENUE ENGINE ============ -->
+  <section class="slide" data-title="The Revenue Engine">
+    <div class="wrap">
+      <div class="slide__tag"><span class="slide__no">09</span><span class="eyebrow">The Revenue Engine</span></div>
+      <h2 class="display display-md">Multiple revenue streams. <span class="grad">One verified network.</span></h2>
+      <p class="lead mt">Every stream is a <b style="color:var(--white)">take-rate on money already moving to creators</b> — not a new behavior we have to invent.</p>
+      <div class="rev mt-l">
+        <div class="rev__row">
+          <span class="n">1</span>
+          <span><h4>Franchise Activation Platform</h4><p>Self-serve merchant portal: campus deals, hiring campaigns, creator recruiting, events.</p></span>
+          <span class="amt">$1.2M ARR<br><span class="note" style="display:block;">500 stores × $199/mo — illustrative</span></span>
+        </div>
+        <div class="rev__row">
+          <span class="n">2</span>
+          <span><h4>Sponsorships</h4><p>National &amp; regional brands run competitions, rankings, creator programs &amp; campus tours.</p></span>
+          <span class="amt">$250K–$1M+</span>
+        </div>
+        <div class="rev__row">
+          <span class="n">3</span>
+          <span><h4>Creator Marketplace</h4><p>Brands hire creators directly; EDYOU facilitates end-to-end.</p></span>
+          <span class="amt">15–20% fee</span>
+        </div>
+        <div class="rev__row">
+          <span class="n">4</span>
+          <span><h4>In-App Advertising</h4><p>Premium targeted placements: sponsored challenges, feed placement, campus targeting.</p></span>
+          <span class="amt">Premium CPM</span>
+        </div>
+        <div class="rev__row">
+          <span class="n">5</span>
+          <span><h4>Subscriptions</h4><p>Student/creator premium tier — a supporting recurring layer.</p></span>
+          <span class="amt">Recurring</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 10 · HOW EDYOU MAKES MONEY — FOLLOW THE DOLLAR ============ -->
+  <section class="slide" data-title="How EDYOU Makes Money — Follow the Dollar">
+    <div class="wrap">
+      <div class="slide__tag"><span class="slide__no">10</span><span class="eyebrow">How Money Is Made · EDYOU's cut</span></div>
+      <h2 class="display display-md">EDYOU sits between <span class="grad">brand budgets and creator income.</span></h2>
+      <p class="lead mt">We don't invent the money — we route it. Every dollar a brand spends to reach a student passes through EDYOU, and we take a margin at each pass.</p>
+
+      <div class="moneyflow mt-l">
+        <div class="mf-node">
+          <span class="mf-k grad">Brands</span>
+          <span class="mf-l">Ad &amp; marketing budgets shifting from old media to creators.</span>
+        </div>
+        <div class="mf-arrow">
+          <svg width="34" height="20" viewBox="0 0 34 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 10h28M24 4l6 6-6 6"/></svg>
+          <span>takes 15–20%<br>+ fees</span>
+        </div>
+        <div class="mf-node mf-node--edyou">
+          <span class="mf-h" style="font-size:1.1rem;">EDYOU</span>
+          <span class="mf-l" style="color:var(--fog);">The verified marketplace + activation layer. Five take-rates on every flow: marketplace fee · sponsorship programs · franchise SaaS · in-app ads · subscriptions.</span>
+        </div>
+        <div class="mf-arrow">
+          <svg width="34" height="20" viewBox="0 0 34 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 10h28M24 4l6 6-6 6"/></svg>
+          <span>pays out</span>
+        </div>
+        <div class="mf-node">
+          <span class="mf-k grad">Creators</span>
+          <span class="mf-l">Real, recurring income — the reason students join and stay.</span>
+        </div>
+      </div>
+
+      <div class="split mt-l" style="align-items:start;">
+        <div class="panel card--glow">
+          <p class="tag" style="margin-bottom:14px;">Follow a $250K brand program <span class="lbl-pipe">illustrative</span></p>
+          <div class="stack-sm">
+            <div class="rev__row" style="grid-template-columns:1fr auto;padding:13px 18px;"><span><h4>Brand commits</h4><p>A statewide creator program.</p></span><span class="amt" style="font-size:1.3rem;">$250K</span></div>
+            <div class="rev__row" style="grid-template-columns:1fr auto;padding:13px 18px;"><span><h4>EDYOU platform fee</h4><p>15–20% marketplace take.</p></span><span class="amt grad" style="font-size:1.3rem;">$37–50K</span></div>
+            <div class="rev__row" style="grid-template-columns:1fr auto;padding:13px 18px;"><span><h4>+ Activation SaaS &amp; in-app ads</h4><p>$199/store/mo + premium CPM, layered on top.</p></span><span class="amt grad" style="font-size:1.1rem;">added margin</span></div>
+            <div class="rev__row" style="grid-template-columns:1fr auto;padding:13px 18px;"><span><h4>Creators earn the rest</h4><p>Which pulls more creators onto the network.</p></span><span class="amt" style="font-size:1.1rem;">→ growth</span></div>
+          </div>
+        </div>
+        <div class="panel">
+          <p class="tag" style="margin-bottom:16px;">The flywheel — why it compounds</p>
+          <ul class="iconrow" style="gap:14px;">
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 7"/><path d="M21 3v4h-4"/></svg><span><b style="color:var(--white)">More verified creators</b> → more inventory for brands.</span></li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 7"/><path d="M21 3v4h-4"/></svg><span><b style="color:var(--white)">More brand demand</b> → more dollars into the network.</span></li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 7"/><path d="M21 3v4h-4"/></svg><span><b style="color:var(--white)">More paid creators</b> → the platform pays, so they stay.</span></li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 7"/><path d="M21 3v4h-4"/></svg><span><b style="color:var(--white)">More creators join</b> → the loop repeats, per campus.</span></li>
+          </ul>
+          <p class="note mt">Two-sided network effects. Each new campus adds creators <i>and</i> a local brand market — the moat compounds.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 11 · TRACTION ============ -->
+  <section class="slide" data-title="Traction / Early Signals">
+    <div class="wrap">
+      <div class="slide__tag"><span class="slide__no">11</span><span class="eyebrow">Traction · Early Signals</span></div>
+      <h2 class="display display-md">The early signals are <span class="grad">loud.</span></h2>
+      <div class="grid g-3 mt-l">
+        <div class="card center"><div class="bigstat grad" style="font-size:clamp(2.4rem,6vw,4.4rem);">1.19<span style="font-size:.4em;"> hrs</span></div><p class="stat__label mt-s">avg time/day in EDYOU <span class="lbl-beta">beta</span></p></div>
+        <div class="card center"><div class="bigstat grad" style="font-size:clamp(2.4rem,6vw,4.4rem);">2.3x</div><p class="stat__label mt-s">more daily time than TikTok <span class="lbl-beta">beta</span></p></div>
+        <div class="card center"><div class="bigstat grad" style="font-size:clamp(2.4rem,6vw,4.4rem);">85%</div><p class="stat__label mt-s">say EDYOU feels more positive &amp; safe <span class="lbl-beta">beta</span></p></div>
+        <div class="card center"><div class="bigstat grad" style="font-size:clamp(2.4rem,6vw,4.4rem);">100+</div><p class="stat__label mt-s">brands engaged or in pipeline</p></div>
+        <div class="card center"><div class="bigstat grad" style="font-size:clamp(2.4rem,6vw,4.4rem);">1.2M+</div><p class="stat__label mt-s">impressions in beta partnerships <span class="lbl-beta">beta</span></p></div>
+        <div class="card center"><div class="bigstat grad" style="font-size:clamp(2.4rem,6vw,4.4rem);">3.4x</div><p class="stat__label mt-s">higher engagement than industry avg <span class="lbl-beta">beta</span></p></div>
+      </div>
+      <p class="note mt">All performance figures reflect early beta cohorts and partnerships. Not audited; directional.</p>
+    </div>
+  </section>
+
+  <!-- ============ 9 · BRAND DEMAND ============ -->
+  <section class="slide" data-title="Brand Demand">
+    <div class="wrap">
+      <div class="slide__tag"><span class="slide__no">12</span><span class="eyebrow">Brand Demand</span></div>
+      <div class="split">
+        <div>
+          <h2 class="display display-md">Brands need a <span class="grad">verified Gen Z channel.</span></h2>
+          <p class="lead mt">EDYOU is the only place to reach verified students at scale, with measurable, brand-safe activations — the demand side that anchors revenue.</p>
+          <ul class="iconrow mt-l">
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg>Verified, brand-safe audience — no bots, real .edu students.</li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 3v18h18"/><path d="M7 14l3-4 3 3 5-7"/></svg>Measurable performance — impressions, engagement, conversions.</li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 2l2.4 7.4H22l-6 4.4 2.3 7.2L12 16.8 5.7 21l2.3-7.2-6-4.4h7.6z"/></svg>Campaigns that scale across thousands of student creators.</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <p class="tag" style="margin-bottom:16px;">Pipeline categories &amp; illustrative brands</p>
+          <div class="stack-sm">
+            <div class="rev__row" style="grid-template-columns:1fr auto; padding:14px 18px;"><span><h4>QSR / Food</h4><p>Campus deals &amp; creator contracts</p></span><span class="brandchip">Domino's-style <span class="lbl-pipe">pipeline</span></span></div>
+            <div class="rev__row" style="grid-template-columns:1fr auto; padding:14px 18px;"><span><h4>Beverage</h4><p>Creator challenges &amp; sponsorships</p></span><span class="brandchip">Pepsi-style <span class="lbl-pipe">pipeline</span></span></div>
+            <div class="rev__row" style="grid-template-columns:1fr auto; padding:14px 18px;"><span><h4>Apparel</h4><p>Campus ambassador programs</p></span><span class="brandchip">In conversation <span class="lbl-pipe">pipeline</span></span></div>
+            <div class="rev__row" style="grid-template-columns:1fr auto; padding:14px 18px;"><span><h4>Tech / Wellness</h4><p>Product launches &amp; campus tours</p></span><span class="brandchip">In conversation <span class="lbl-pipe">pipeline</span></span></div>
+          </div>
+          <p class="note mt">Brands shown illustrate target categories; pipeline status, not closed deals.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 10 · TEAM / VISION ============ -->
+  <section class="slide" data-title="The Team / Vision">
+    <div class="wrap center">
+      <div class="slide__tag" style="justify-content:center;"><span class="slide__no">13</span><span class="eyebrow">Team &amp; Vision</span></div>
+      <h2 class="display display-lg grad" style="max-width:20ch; margin-inline:auto;">Turn every campus into a launchpad.</h2>
+      <p class="lead center mt-l" style="max-width:54ch;">Founder-led by <b style="color:var(--white)">David</b>, EDYOU is building the #1 creator economy for the next generation — verified, safe, and built to pay students for the culture they already create.</p>
+      <div class="grid g-3 mt-l" style="max-width:880px; margin-inline:auto;">
+        <div class="panel"><h3 class="grad" style="font-family:var(--display);font-size:1.6rem;">Mission</h3><p class="muted mt-s">Give every college student a verified path from creator to career.</p></div>
+        <div class="panel"><h3 class="grad" style="font-family:var(--display);font-size:1.6rem;">Wedge</h3><p class="muted mt-s">Campus → Creators → Culture, starting in Florida.</p></div>
+        <div class="panel"><h3 class="grad" style="font-family:var(--display);font-size:1.6rem;">Ambition</h3><p class="muted mt-s">The verified network Gen Z lives on — nationally, then globally.</p></div>
+      </div>
+      <p class="note mt-l">[Team bios to be added]</p>
+    </div>
+  </section>
+
+  <!-- ============ 11 · THE ASK ============ -->
+  <section class="slide" data-title="The Ask">
+    <div class="wrap">
+      <div class="slide__tag"><span class="slide__no">14</span><span class="eyebrow">The Ask</span></div>
+      <div class="split" style="align-items:start;">
+        <div>
+          <div class="statbar" style="grid-template-columns:1fr 1fr;">
+            <div class="stat"><span class="stat__num grad">$5M</span><span class="stat__label">pre-money valuation</span></div>
+            <div class="stat"><span class="stat__num grad">10–15%</span><span class="stat__label">equity available</span></div>
+            <div class="stat" style="grid-column:1/-1;"><span class="stat__num grad" style="font-size:clamp(3rem,7vw,5rem);">$500K–$750K</span><span class="stat__label">target raise</span></div>
+          </div>
+          <div class="panel mt-l">
+            <p class="tag" style="margin-bottom:14px;">Use of funds</p>
+            <ul class="checks" style="gap:10px;">
+              <li>Complete product dev &amp; AI features.</li>
+              <li>Florida launch across 85+ colleges.</li>
+              <li>Scale the campus ambassador network.</li>
+              <li>Creator competitions &amp; events.</li>
+              <li>Marketplace &amp; brand-deal infrastructure.</li>
+              <li>Brand acquisition &amp; national expansion.</li>
+            </ul>
+          </div>
+        </div>
+        <div>
+          <div class="panel card--glow">
+            <p class="tag" style="margin-bottom:14px;">18-month milestones</p>
+            <div class="stack-sm">
+              <div class="rev__row" style="grid-template-columns:auto 1fr; padding:14px 18px;"><span class="amt" style="font-size:1.4rem;">2–5M</span><span><h4>DAU</h4><p>from the Florida launch</p></span></div>
+              <div class="rev__row" style="grid-template-columns:auto 1fr; padding:14px 18px;"><span class="amt" style="font-size:1.4rem;">$10M+</span><span><h4>ARR</h4><p>from brand deals &amp; marketplace</p></span></div>
+              <div class="rev__row" style="grid-template-columns:auto 1fr; padding:14px 18px;"><span class="amt" style="font-size:1.4rem;">200+</span><span><h4>Colleges</h4><p>national expansion</p></span></div>
+            </div>
+          </div>
+          <div class="panel mt">
+            <p class="tag" style="margin-bottom:14px;">Why invest</p>
+            <ul class="checks" style="gap:10px;">
+              <li>Massive, generation-defining market.</li>
+              <li>Early traction &amp; strong beta signals.</li>
+              <li>Scalable, multi-stream revenue model.</li>
+              <li>Defensible moat: verification + network + creator-career infrastructure.</li>
+              <li>Exit potential — multi-billion-dollar category, clear comps.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 12 · CLOSING CTA ============ -->
+  <section class="slide" data-title="Closing">
+    <div class="wrap center">
+      <div class="logo" style="font-size:clamp(2rem,6vw,3.4rem); margin-bottom:.4em;">ED<span class="you">YOU</span></div>
+      <h2 class="display display-xl grad" style="max-width:16ch; margin-inline:auto;">Partner with EDYOU. Build the future.</h2>
+      <p class="lead center mt-l" style="max-width:48ch;">The future is created by YOU. Let's build the #1 verified creator economy for the next generation — together.</p>
+      <div class="flex aic wrapf" style="gap:14px; justify-content:center; margin-top:32px;">
+        <a class="btn btn-primary btn-lg" href="mailto:david@edyouapp.com">david@edyouapp.com</a>
+        <span class="pill">edyou.com</span>
+      </div>
+      <p class="note mt-l">Confidential — for discussion purposes.</p>
+    </div>
+  </section>
+
+</div>
+
+<!-- ============ CHROME ============ -->
+<div class="counter no-print" id="counter"><b>01</b><span class="sep">/</span>15</div>
+<div class="confid no-print">Confidential — for discussion purposes</div>
+<div class="navchev no-print">
+  <button id="prev" aria-label="Previous slide">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M18 15l-6-6-6 6"/></svg>
+  </button>
+  <button id="next" aria-label="Next slide">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+  </button>
+</div>
+
+<script>
+(function(){
+  var deck = document.getElementById('deck');
+  var slides = Array.prototype.slice.call(deck.querySelectorAll('.slide'));
+  var total = slides.length;
+  var counter = document.getElementById('counter');
+  var progress = document.getElementById('progress');
+  var prevBtn = document.getElementById('prev');
+  var nextBtn = document.getElementById('next');
+  var current = 0;
+
+  function pad(n){ return (n < 10 ? '0' : '') + n; }
+
+  function goto(i){
+    i = Math.max(0, Math.min(total - 1, i));
+    current = i;
+    slides[i].scrollIntoView({ behavior: 'smooth', block: 'start' });
+    update();
+  }
+
+  function update(){
+    counter.innerHTML = '<b>' + pad(current + 1) + '</b><span class="sep">/</span>' + total;
+    progress.style.width = (total > 1 ? (current / (total - 1)) * 100 : 100) + '%';
+    prevBtn.disabled = current === 0;
+    nextBtn.disabled = current === total - 1;
+  }
+
+  // Track current slide on manual scroll
+  var ticking = false;
+  deck.addEventListener('scroll', function(){
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function(){
+      var mid = deck.scrollTop + deck.clientHeight / 2;
+      var idx = 0;
+      for (var k = 0; k < slides.length; k++){
+        if (slides[k].offsetTop <= mid) idx = k;
+      }
+      if (idx !== current){ current = idx; update(); }
+      else { progress.style.width = (total > 1 ? (current / (total - 1)) * 100 : 100) + '%'; }
+      ticking = false;
+    });
+  }, { passive: true });
+
+  document.addEventListener('keydown', function(e){
+    var k = e.key;
+    if (k === 'ArrowDown' || k === 'ArrowRight' || k === 'PageDown' || k === ' ' || k === 'Spacebar'){
+      e.preventDefault(); goto(current + 1);
+    } else if (k === 'ArrowUp' || k === 'ArrowLeft' || k === 'PageUp'){
+      e.preventDefault(); goto(current - 1);
+    } else if (k === 'Home'){
+      e.preventDefault(); goto(0);
+    } else if (k === 'End'){
+      e.preventDefault(); goto(total - 1);
+    }
+  });
+
+  prevBtn.addEventListener('click', function(){ goto(current - 1); });
+  nextBtn.addEventListener('click', function(){ goto(current + 1); });
+
+  update();
+})();
+</script>
+
+</body>
+</html>

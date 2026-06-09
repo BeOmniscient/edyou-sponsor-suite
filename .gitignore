@@ -1,0 +1,7 @@
+CONTENT.md
+serve.py
+.DS_Store
+**/.DS_Store
+node_modules/
+.vercel/
+assets/img/

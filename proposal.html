@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pepsi × EDYOU — Sponsorship Proposal</title>
+<link rel="stylesheet" href="assets/brand.css">
+
+<!--
+========================================================================
+  HOW TO USE THIS TEMPLATE  ·  EDYOU Templated Brand Proposal
+========================================================================
+
+  This file is a REUSABLE sponsorship proposal. The visible content below
+  is a fully filled-in PEPSI example you could send today. To clone it for
+  any other brand (Red Bull, Adobe, Canva, Publix, Samsung, etc.):
+
+    1. Find-and-replace the mustache placeholders listed below.
+    2. Set the brand accent color in ONE place (see --brand-accent).
+    3. Keep all brand references ILLUSTRATIVE and keep the footer disclaimer.
+
+  ----------------------------------------------------------------------
+  PLACEHOLDERS  (token · meaning · default used in this Pepsi render)
+  ----------------------------------------------------------------------
+  {{BRAND_NAME}}     The sponsoring brand.                  → Pepsi
+  {{BRAND_CATEGORY}} Brand's market category/vertical.      → Beverage
+  {{CAMPAIGN_NAME}}  The flagship activation name.          → America's Top
+                                                              College Creator
+                                                              — Florida Edition
+                                                              (The Pepsi
+                                                              Creator Fund)
+  {{PRIZE_POOL}}     Total creator prize/fund pool.         → $250K
+  {{TERM_MONTHS}}    Length of creator partnerships.        → 12
+  {{INVESTMENT}}     Program investment / package figure.   → $250K–$1M+
+  {{CONTACT_NAME}}   EDYOU point of contact.                → David
+  {{PROPOSAL_DATE}}  Date on the proposal.                  → June 2026
+  {{REGION}}         Launch region.                         → Florida (default)
+  {{NUM_CREATORS}}   Creators funded/activated.             → 100 (default)
+  {{LAUNCH_DATE}}    Program launch window.                 → September 2026
+                                                              (default)
+
+  ----------------------------------------------------------------------
+  BRAND-ACCENT HOOK  (set the new brand's color in ONE place)
+  ----------------------------------------------------------------------
+  The page-specific <style> block defines:
+
+      :root { --brand-accent: #0040C1; }   /* Pepsi blue, illustrative */
+
+  --brand-accent defaults to the EDYOU violet (var(--violet)) if you remove
+  the override. It is applied to brand-side accent elements (the brand chip,
+  brand-accent rules, the co-brand "×" mark, and brand callouts) so a new
+  sponsor's color drops in cleanly. To re-skin for another brand, change ONLY
+  that one --brand-accent value, e.g.:
+
+      Red Bull  → :root{ --brand-accent:#001A70; }
+      Canva     → :root{ --brand-accent:#00C4CC; }
+      Adobe     → :root{ --brand-accent:#FA0F00; }
+
+  ----------------------------------------------------------------------
+  CLAIMS DISCIPLINE (do not remove)
+  ----------------------------------------------------------------------
+  Named brands are ILLUSTRATIVE / TARGET / CONCEPT only — never implied as
+  signed partners. No official logos are reproduced; brand names render as
+  plain swappable text/chips. Beta metrics are labeled "(beta)". The footer
+  disclaimer must remain on every brand-facing render.
+========================================================================
+-->
+
+<style>
+  /* ---- BRAND-ACCENT HOOK: change this one value to re-skin per brand ---- */
+  :root{
+    --brand-accent: #0040C1;          /* Pepsi blue — illustrative. Default fallback: var(--violet) */
+    --brand-accent-soft: rgba(0,64,193,.16);
+    --brand-accent-line: rgba(0,64,193,.40);
+  }
+
+  /* Co-brand lockup */
+  .lockup{ display:inline-flex; align-items:center; gap:.5em; flex-wrap:wrap; }
+  .lockup .x{
+    font-family:var(--display); font-size:.62em; color:var(--white);
+    width:1.5em; height:1.5em; display:grid; place-items:center; border-radius:50%;
+    background:linear-gradient(135deg, var(--brand-accent), var(--magenta));
+    box-shadow:0 0 0 1px var(--brand-accent-line);
+  }
+  .brand-mark{ color:var(--white); }
+  .edyou-mark{ color:var(--white); }
+  .edyou-mark .you{ color:var(--violet-2); }
+
+  /* Brand-accent chip (swappable, no logo) */
+  .brandchip--accent::before{ background:var(--brand-accent); }
+  .accent-line{ border-color:var(--brand-accent-line) !important; }
+  .accent-text{ color:var(--brand-accent); }
+
+  /* Cover */
+  .cover{ padding-block: clamp(72px,12vw,140px) clamp(56px,8vw,96px); }
+  .cover .display-xl{ margin:.12em 0 .18em; }
+  .prepared{ display:flex; flex-wrap:wrap; gap:10px 40px; margin-top:34px; }
+  .prepared .stat__label{ text-transform:uppercase; letter-spacing:.14em; font-size:.7rem; }
+  .prepared b{ color:var(--white); font-weight:700; }
+
+  /* Timeline / flow */
+  .flow{ display:grid; grid-template-columns:repeat(3,1fr); gap:18px; counter-reset:step; }
+  .flow .card{ position:relative; }
+  .flow .card::before{
+    counter-increment:step; content:"0" counter(step);
+    font-family:var(--display); color:rgba(196,168,255,.18);
+    font-size:2.4rem; line-height:1; position:absolute; top:18px; right:20px;
+  }
+  @media (max-width:820px){ .flow{ grid-template-columns:1fr; } }
+
+  .tl{ display:grid; gap:14px; }
+  .tl__row{ display:grid; grid-template-columns:auto 1fr; gap:18px; align-items:start; }
+  .tl__yr{
+    font-family:var(--head); font-weight:900; font-size:.82rem; letter-spacing:.06em;
+    color:var(--violet-hi); padding:.5em .9em; border-radius:999px;
+    background:var(--grad-brand-soft); border:1px solid var(--line-strong); white-space:nowrap; align-self:start;
+  }
+
+  /* Package cards */
+  .pkg{ display:grid; grid-template-columns:repeat(3,1fr); gap:20px; align-items:stretch; }
+  @media (max-width:900px){ .pkg{ grid-template-columns:1fr; } }
+  .pkg .card{ display:flex; flex-direction:column; }
+  .pkg .price{ font-family:var(--display); font-size:clamp(1.8rem,3vw,2.4rem); color:var(--white); line-height:1; margin:.2em 0 .1em; }
+  .pkg .checks{ margin-top:18px; }
+  .pkg .checks li{ font-size:.9rem; }
+  .ribbon{
+    position:absolute; top:16px; right:-34px; transform:rotate(38deg);
+    background:var(--grad-brand); color:#fff; font-weight:800; font-size:.66rem;
+    letter-spacing:.14em; padding:.4em 3em; text-transform:uppercase;
+  }
+
+  /* projected table */
+  .proj th, .proj td{ text-align:left; }
+  .proj td:last-child, .proj th:last-child{ text-align:right; }
+
+  /* map dots */
+  .mapwrap{ position:relative; border:1px solid var(--line); border-radius:var(--r-lg);
+    background:var(--grad-panel); padding:28px; overflow:hidden; min-height:240px; }
+  .mapwrap .dot{ position:absolute; width:8px; height:8px; border-radius:50%;
+    background:var(--grad-brand); box-shadow:0 0 0 4px rgba(139,92,246,.14); }
+
+  @media print{
+    .section{ padding-block:42px; }
+    .card:hover{ transform:none; box-shadow:none; }
+    .ribbon{ -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+    /* Never let reveal-animation hide content on PDF export */
+    .reveal{ opacity:1 !important; transform:none !important; }
+    .section{ break-inside:avoid-page; }
+    .card{ break-inside:avoid; }
+  }
+</style>
+</head>
+
+<body class="bg-aurora">
+
+<!-- ===================== NAV ===================== -->
+<header class="nav no-print">
+  <div class="wrap nav__in">
+    <div class="lockup">
+      <span class="logo brand-mark">Pepsi</span>
+      <span class="x">×</span>
+      <span class="logo edyou-mark">ED<span class="you">YOU</span></span>
+    </div>
+    <nav class="nav__links">
+      <a href="#opportunity">Opportunity</a>
+      <a href="#audience">Audience</a>
+      <a href="#concept">Concept</a>
+      <a href="#investment">Investment</a>
+      <a href="#next" class="btn btn-primary">Activate</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ===================== COVER ===================== -->
+<section class="section cover">
+  <div class="wrap">
+    <p class="eyebrow reveal">Sponsorship Proposal · Florida · June 2026</p>
+
+    <h1 class="display display-xl reveal">
+      <span class="lockup" style="gap:.28em">
+        <span class="brand-mark">Pepsi</span>
+        <span class="x">×</span>
+        <span class="edyou-mark">ED<span class="you">YOU</span></span>
+      </span>
+    </h1>
+
+    <h2 class="display display-md grad reveal" style="max-width:18ch">
+      America's Top College Creator — Florida Edition
+    </h2>
+    <p class="lead reveal mt">
+      Own the college creator moment. <b style="color:var(--white)">The Pepsi Creator Fund</b>
+      turns 100 verified student creators into a statewide brand movement —
+      safe, measurable, and built for Gen&nbsp;Z.
+    </p>
+
+    <div class="flex gap wrapf mt-l reveal">
+      <a href="#concept" class="btn btn-primary btn-lg">See the activation</a>
+      <a href="#investment" class="btn btn-ghost btn-lg">View packages</a>
+    </div>
+
+    <div class="prepared reveal">
+      <div class="stat">
+        <span class="stat__label">Prepared for</span>
+        <b>Pepsi · Beverage Category</b>
+      </div>
+      <div class="stat">
+        <span class="stat__label">Prepared by</span>
+        <b>David · EDYOU · david@edyouapp.com</b>
+      </div>
+      <div class="stat">
+        <span class="stat__label">Program window</span>
+        <b>Launch September 2026</b>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="hr">
+
+<!-- ===================== 1 · OPPORTUNITY ===================== -->
+<section class="section" id="opportunity">
+  <div class="wrap">
+    <div class="split">
+      <div class="reveal">
+        <p class="eyebrow">01 · The Opportunity</p>
+        <h2 class="section-title">Own the moment Gen&nbsp;Z is<br><span class="grad">already living in</span></h2>
+        <p class="lead mt">
+          Gen&nbsp;Z doesn't watch advertising — they follow creators. For a
+          <b style="color:var(--white)">Beverage</b> brand, the college campus is the single
+          highest-density, highest-loyalty Gen&nbsp;Z environment in America. The brand that
+          funds the creators wins the culture. Right now, that lane is open.
+        </p>
+        <ul class="checks mt-l">
+          <li><b style="color:var(--white)">$360B</b>&nbsp; Gen&nbsp;Z spending power in the U.S. — formed on campus, kept for life.</li>
+          <li><b style="color:var(--white)">80%</b>&nbsp; trust peers over brands. Creators are the only credible voice.</li>
+          <li><b style="color:var(--white)">57%</b>&nbsp; of students want to be paid creators — the supply is waiting.</li>
+          <li><b style="color:var(--white)">80%</b>&nbsp; of brands struggle to find authentic Gen&nbsp;Z creators. Pepsi can solve that first.</li>
+        </ul>
+      </div>
+      <div class="reveal">
+        <div class="grid g-2">
+          <div class="stat card"><span class="stat__num grad">93%</span><span class="stat__label">Gen&nbsp;Z use social daily</span></div>
+          <div class="stat card"><span class="stat__num grad">70%</span><span class="stat__label">prefer video over all formats</span></div>
+          <div class="stat card"><span class="stat__num grad">$250B+</span><span class="stat__label">creator economy by 2027</span></div>
+          <div class="stat card"><span class="stat__num grad">200M+</span><span class="stat__label">global Gen&nbsp;Z reach ahead</span></div>
+        </div>
+        <p class="note mt">Sources: industry Gen&nbsp;Z market data. Figures illustrate category opportunity.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="hr">
+
+<!-- ===================== 2 · AUDIENCE ===================== -->
+<section class="section" id="audience">
+  <div class="wrap">
+    <div class="center reveal mb-l">
+      <p class="eyebrow" style="justify-content:center">02 · The Audience</p>
+      <h2 class="section-title">Verified <span class="grad">.edu</span> reach. Zero noise.</h2>
+      <p class="lead center mt">Every account is a real, verified student. No bots, no anonymous accounts,
+        no brand-safety guesswork — a clean room for Pepsi to activate in.</p>
+    </div>
+
+    <div class="statbar reveal mb-l">
+      <div class="stat card"><span class="stat__num grad">85+</span><span class="stat__label">Florida colleges in network</span></div>
+      <div class="stat card"><span class="stat__num grad">1.2M</span><span class="stat__label">Florida students reachable</span></div>
+      <div class="stat card"><span class="stat__num grad">20M+</span><span class="stat__label">U.S. college students (expansion)</span></div>
+      <div class="stat card"><span class="stat__num grad">100%</span><span class="stat__label">verified, brand-safe identity</span></div>
+    </div>
+
+    <div class="split">
+      <div class="mapwrap reveal" aria-hidden="true">
+        <span class="tag">Florida campus network · illustrative</span>
+        <span class="dot" style="left:34%; top:74%"></span>
+        <span class="dot" style="left:30%; top:60%"></span>
+        <span class="dot" style="left:42%; top:50%"></span>
+        <span class="dot" style="left:50%; top:40%"></span>
+        <span class="dot" style="left:38%; top:36%"></span>
+        <span class="dot" style="left:56%; top:30%"></span>
+        <span class="dot" style="left:46%; top:64%"></span>
+        <span class="dot" style="left:62%; top:52%"></span>
+        <span class="dot" style="left:28%; top:46%"></span>
+        <span class="dot" style="left:52%; top:58%"></span>
+      </div>
+      <div class="reveal">
+        <h3>Campus targeting + brand safety, built in</h3>
+        <ul class="checks mt">
+          <li>Target by campus, region, or statewide — Pepsi controls the geography.</li>
+          <li>Verified <b style="color:var(--white)">.edu</b> identity on every creator and viewer.</li>
+          <li>Positive-only community: no screenshots, no hate, no anonymous trolling.</li>
+          <li>Every impression is a real student — clean, auditable, ad-safe reach.</li>
+        </ul>
+        <p class="quote accent-text mt-l" style="color:var(--white)">
+          “Turn every campus into a launchpad.”
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="hr">
+
+<!-- ===================== 3 · CONCEPT / ACTIVATION ===================== -->
+<section class="section" id="concept">
+  <div class="wrap">
+    <div class="reveal mb-l">
+      <p class="eyebrow">03 · The Concept</p>
+      <h2 class="section-title">The Pepsi Creator Fund:<br><span class="grad">America's Top College Creator</span></h2>
+      <p class="lead mt">A statewide creator competition with Pepsi as founding partner. We
+        <b style="color:var(--white)">discover</b> the best student talent across Florida,
+        <b style="color:var(--white)">fund</b> the top 100, and
+        <b style="color:var(--white)">launch</b> them as Pepsi-aligned creators on 12-month partnerships.
+        One movement, statewide, owned by Pepsi.</p>
+    </div>
+
+    <!-- mechanics flow -->
+    <div class="flow reveal mb-l">
+      <div class="card">
+        <div class="card__ico">🔎</div>
+        <h3>Discover</h3>
+        <p>Open statewide call across 85+ FL campuses. Students create, climb campus and
+          national leaderboards, and earn a verified Creator Score.</p>
+      </div>
+      <div class="card">
+        <div class="card__ico">💸</div>
+        <h3>Fund</h3>
+        <p>A <b class="accent-text" style="color:var(--white)">$250K</b> prize pool rewards the
+          breakout creators. The top 100 enter the Pepsi Creator Fund with paid contracts.</p>
+      </div>
+      <div class="card">
+        <div class="card__ico">🚀</div>
+        <h3>Launch</h3>
+        <p>Funded creators run sponsored Pepsi challenges on 12-month partnerships — a renewable
+          pipeline of authentic, on-brand content.</p>
+      </div>
+    </div>
+
+    <!-- 3-phase timeline -->
+    <div class="card reveal">
+      <p class="tag mb">Three-phase rollout</p>
+      <div class="tl">
+        <div class="tl__row">
+          <span class="tl__yr">2026 · Launch</span>
+          <div>
+            <h3>Light the competition</h3>
+            <p class="muted">September 2026 soft launch across flagship Florida campuses; the Pepsi
+              Creator Fund and statewide competition go live across 85+ colleges.</p>
+          </div>
+        </div>
+        <div class="tl__row">
+          <span class="tl__yr">2027 · Fund</span>
+          <div>
+            <h3>Fund the top 100</h3>
+            <p class="muted">The $250K pool is awarded; the top 100 creators sign 12-month Pepsi
+              partnerships and become the brand's standing campus creator roster.</p>
+          </div>
+        </div>
+        <div class="tl__row">
+          <span class="tl__yr">2027–28 · Scale</span>
+          <div>
+            <h3>Go national</h3>
+            <p class="muted">Expand the format from Florida into SEC states and nationally — Pepsi
+              carries founding-partner status into every new market first.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="hr">
+
+<!-- ===================== 4 · WHAT BRAND GETS ===================== -->
+<section class="section" id="deliverables">
+  <div class="wrap">
+    <div class="reveal mb-l">
+      <p class="eyebrow">04 · What Pepsi Gets</p>
+      <h2 class="section-title">A founding-partner <span class="grad">platform</span>, not a one-off ad buy</h2>
+    </div>
+
+    <div class="split">
+      <div class="reveal">
+        <ul class="checks">
+          <li><b style="color:var(--white)">Founding-partner status</b> — Pepsi is the named anchor of the program, category-exclusive.</li>
+          <li><b style="color:var(--white)">National + campus exposure</b> — brand presence across leaderboards, feed, and live campus moments.</li>
+          <li><b style="color:var(--white)">Sponsored challenges</b> — branded creator challenges run on-platform, on a Pepsi cadence.</li>
+          <li><b style="color:var(--white)">Creator development pipeline</b> — first access to the top 100 vetted student creators.</li>
+          <li><b style="color:var(--white)">Content &amp; brand ops</b> — EDYOU produces, manages, and routes creator content end-to-end.</li>
+          <li><b style="color:var(--white)">Leaderboard integration</b> — the Pepsi Creator Fund leaderboard, co-branded.</li>
+          <li><b style="color:var(--white)">In-app placements</b> — premium feed, challenge, and campus-targeted units.</li>
+          <li><b style="color:var(--white)">Data &amp; reporting</b> — verified reach, engagement, and creator performance dashboards.</li>
+        </ul>
+      </div>
+      <div class="reveal">
+        <div class="grid g-2">
+          <div class="card"><div class="card__ico">👑</div><h3>Founding partner</h3><p>Named, category-exclusive anchor of the fund.</p></div>
+          <div class="card"><div class="card__ico">🏆</div><h3>Leaderboards</h3><p>Co-branded campus + national rankings.</p></div>
+          <div class="card"><div class="card__ico">🎯</div><h3>Challenges</h3><p>Sponsored, repeatable creator activations.</p></div>
+          <div class="card"><div class="card__ico">📊</div><h3>Reporting</h3><p>Verified, auditable performance data.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="hr">
+
+<!-- ===================== 5 · REACH & PROJECTED IMPACT ===================== -->
+<section class="section" id="impact">
+  <div class="wrap">
+    <div class="center reveal mb-l">
+      <p class="eyebrow" style="justify-content:center">05 · Reach &amp; Projected Impact</p>
+      <h2 class="section-title">What a <span class="grad">$250K</span> program can move</h2>
+      <p class="lead center mt">Projections below are <b style="color:var(--white)">illustrative</b>, modeled on the
+        Florida network and EDYOU beta engagement signals. Not guarantees.</p>
+    </div>
+
+    <div class="split">
+      <div class="reveal">
+        <table class="cmp proj" aria-label="Projected program impact (illustrative)">
+          <thead>
+            <tr><th>Metric</th><th>Projected (illustrative)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Verified students reachable</td><td class="tnum">1.2M</td></tr>
+            <tr><td>Creators activated (competition)</td><td class="tnum">5,000+</td></tr>
+            <tr><td>Creators funded (top tier)</td><td class="tnum">100</td></tr>
+            <tr><td>Sponsored challenges / year</td><td class="tnum">12+</td></tr>
+            <tr><td class="own">Projected impressions (program)</td><td class="own tnum">10M+</td></tr>
+            <tr><td>Creator partnership term</td><td class="tnum">12 months</td></tr>
+          </tbody>
+        </table>
+        <p class="note mt">Projected / illustrative figures. Impression and reach modeling based on the
+          1.2M-student Florida network and beta engagement rates.</p>
+      </div>
+      <div class="reveal">
+        <h3>Grounded in real beta signals</h3>
+        <ul class="checks mt">
+          <li><b style="color:var(--white)">1.19 hrs/day</b> avg time in EDYOU <span class="faint">(beta)</span>.</li>
+          <li><b style="color:var(--white)">2.3×</b> more daily time than TikTok <span class="faint">(beta claim)</span>.</li>
+          <li><b style="color:var(--white)">3.4×</b> higher engagement than industry average <span class="faint">(early signal)</span>.</li>
+          <li><b style="color:var(--white)">85%</b> of users say EDYOU feels more positive &amp; safe.</li>
+          <li><b style="color:var(--white)">1.2M+</b> impressions generated in beta brand partnerships <span class="faint">(beta)</span>.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="hr">
+
+<!-- ===================== 6 · INVESTMENT & PACKAGES ===================== -->
+<section class="section" id="investment">
+  <div class="wrap">
+    <div class="center reveal mb-l">
+      <p class="eyebrow" style="justify-content:center">06 · Investment &amp; Packages</p>
+      <h2 class="section-title">Three ways for Pepsi <span class="grad">to own it</span></h2>
+      <p class="lead center mt">Program investment ranges from <b style="color:var(--white)">$250K–$1M+</b>.
+        Figures are illustrative of comparable creator programs and scale with footprint.</p>
+    </div>
+
+    <div class="pkg reveal">
+      <div class="card">
+        <p class="tag">Tier 03</p>
+        <h3>Campus Activation</h3>
+        <p class="price">$250K</p>
+        <p class="muted">Regional, single-season entry into the creator competition.</p>
+        <ul class="checks">
+          <li>Sponsored challenges on select campuses</li>
+          <li>Co-branded campus leaderboard</li>
+          <li>In-app campus-targeted placements</li>
+          <li>Core performance reporting</li>
+        </ul>
+      </div>
+
+      <div class="card card--glow">
+        <span class="ribbon">Recommended</span>
+        <p class="tag accent-text">Tier 01 · Founding</p>
+        <h3>Founding Partner</h3>
+        <p class="price">$1M+</p>
+        <p class="muted">Named anchor of the Pepsi Creator Fund — the whole statewide movement.</p>
+        <ul class="checks">
+          <li><b style="color:var(--white)">Category-exclusive</b> founding-partner status</li>
+          <li>The full $250K creator fund, Pepsi-branded</li>
+          <li>Top-100 creator pipeline + 12-month partnerships</li>
+          <li>National + campus exposure, all leaderboards</li>
+          <li>Full data &amp; reporting suite, first national-expansion rights</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <p class="tag">Tier 02</p>
+        <h3>Category Exclusive</h3>
+        <p class="price">$500K</p>
+        <p class="muted">Own the Beverage category statewide for the season.</p>
+        <ul class="checks">
+          <li>Beverage-category exclusivity in Florida</li>
+          <li>Sponsored challenges across 85+ campuses</li>
+          <li>Co-branded national leaderboard integration</li>
+          <li>Creator pipeline access + full reporting</li>
+        </ul>
+      </div>
+    </div>
+    <p class="note center mt">Investment figures are illustrative of comparable $250K–$1M+ creator programs.</p>
+  </div>
+</section>
+
+<hr class="hr">
+
+<!-- ===================== 7 · WHY EDYOU ===================== -->
+<section class="section" id="why">
+  <div class="wrap">
+    <div class="split">
+      <div class="reveal">
+        <p class="eyebrow">07 · Why EDYOU</p>
+        <h2 class="section-title">The only <span class="grad">verified</span> place to do this</h2>
+        <p class="quote mt-l">“We don't just run campaigns. We build movements with the next generation.”</p>
+      </div>
+      <div class="reveal">
+        <div class="grid g-2">
+          <div class="card"><div class="card__ico">🔐</div><h3>Verified</h3><p>Real, .edu-verified students only. No bots, no anonymity.</p></div>
+          <div class="card"><div class="card__ico">🛡️</div><h3>Safe</h3><p>Positive-first community. Brand-safe by design.</p></div>
+          <div class="card"><div class="card__ico">📈</div><h3>Measurable</h3><p>Auditable reach, engagement, and creator data.</p></div>
+          <div class="card"><div class="card__ico">🎓</div><h3>Built for students</h3><p>The career infrastructure no other platform has — the moat.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="hr">
+
+<!-- ===================== 8 · NEXT STEPS / CTA ===================== -->
+<section class="section" id="next">
+  <div class="wrap center">
+    <p class="eyebrow reveal" style="justify-content:center">08 · Next Steps</p>
+    <h2 class="section-title reveal">Let's launch the<br><span class="grad">Pepsi Creator Fund</span></h2>
+
+    <div class="grid g-3 mt-l reveal" style="text-align:left">
+      <div class="card"><div class="card__ico">1</div><h3>Align</h3><p>30-minute call to confirm goals, region, and tier for Pepsi.</p></div>
+      <div class="card"><div class="card__ico">2</div><h3>Scope</h3><p>We tailor the activation, timeline, and reporting plan.</p></div>
+      <div class="card"><div class="card__ico">3</div><h3>Activate</h3><p>Sign founding-partner terms and go live for September 2026.</p></div>
+    </div>
+
+    <div class="flex gap wrapf mt-l reveal" style="justify-content:center">
+      <a href="mailto:david@edyouapp.com" class="btn btn-primary btn-lg">Start the conversation</a>
+      <a href="mailto:david@edyouapp.com" class="btn btn-ghost btn-lg">david@edyouapp.com</a>
+    </div>
+    <p class="muted mt reveal">Prepared by David · EDYOU · david@edyouapp.com</p>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="foot">
+  <div class="wrap foot__grid">
+    <div>
+      <div class="logo" style="font-size:1.7rem">ED<span class="you">YOU</span></div>
+      <p class="muted mt-s" style="max-width:42ch">The verified college creator economy. Turning campuses into launchpads, students into paid creators, and brands into movements.</p>
+    </div>
+    <div style="max-width:46ch">
+      <p class="note">Brand names shown are illustrative of target categories and do not imply endorsement or a current partnership.</p>
+      <p class="note mt-s">Confidential proposal — June 2026.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Reveal-on-scroll (progressive enhancement; content visible without JS for print)
+  (function(){
+    var els = document.querySelectorAll('.reveal');
+    if(!('IntersectionObserver' in window)){ els.forEach(function(e){e.classList.add('in');}); return; }
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
+    }, { threshold:.12 });
+    els.forEach(function(e){ io.observe(e); });
+  })();
+</script>
+
+</body>
+</html>

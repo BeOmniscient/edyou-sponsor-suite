@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EDYOU for Brands — Reach the Most Valuable Generation on Earth</title>
+<meta name="description" content="EDYOU is the verified, .edu-only college creator economy — the safe, measurable way for brands to reach Gen Z on campus. Become a launch partner.">
+<link rel="stylesheet" href="assets/brand.css">
+<style>
+  /* Page-specific additions only — everything else comes from brand.css */
+  .hero { padding-block: clamp(56px, 9vw, 110px); }
+  .hero__map {
+    position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: .5;
+    background:
+      radial-gradient(38% 30% at 22% 60%, rgba(217,70,239,.16), transparent 70%),
+      radial-gradient(34% 28% at 78% 30%, rgba(139,92,246,.18), transparent 70%);
+  }
+  .kicker-line { display:flex; flex-wrap:wrap; gap:10px 18px; align-items:center; }
+  .dot-sep { width:5px; height:5px; border-radius:50%; background:var(--violet-2); opacity:.7; }
+
+  /* Problem / Gen Z stat tiles */
+  .tile { text-align:left; }
+  .tile .stat__num { font-size: clamp(2rem, 4.2vw, 3rem); }
+
+  /* Ad product card numbering + footer line */
+  .prod { display:flex; flex-direction:column; }
+  .prod__no { font-family:var(--display); color:rgba(196,168,255,.20); font-size:1.5rem; line-height:1; position:absolute; top:22px; right:24px; }
+  .prod__for { margin-top:auto; padding-top:16px; font-size:.78rem; letter-spacing:.1em; text-transform:uppercase; color:var(--violet-hi); font-weight:700; }
+  .prod__model { margin-top:14px; padding:12px 14px; border-radius:12px; background:rgba(139,92,246,.10); border:1px solid var(--line-strong); }
+  .prod__model b { color:var(--white); font-variant-numeric:tabular-nums; }
+
+  /* Results band */
+  .resultband { background:var(--grad-brand-soft); border-block:1px solid var(--line); }
+
+  /* Pricing tiers */
+  .tier { display:flex; flex-direction:column; }
+  .tier--feat { border-color:var(--line-strong); box-shadow:var(--glow-violet); }
+  .tier__price { font-family:var(--display); font-size:clamp(1.9rem,3.5vw,2.6rem); color:var(--white); line-height:1; margin:6px 0 2px; }
+  .tier__per { font-size:.8rem; color:var(--muted); }
+  .tier .checks { margin:18px 0 22px; }
+  .tier .checks li { font-size:.93rem; }
+  .tier .btn { margin-top:auto; }
+  .ribbon { position:absolute; top:18px; right:-2px; font-size:.66rem; font-weight:800; letter-spacing:.12em; text-transform:uppercase; color:var(--white); background:var(--grad-brand); padding:.4em .9em; border-radius:999px 0 0 999px; }
+
+  /* Final CTA */
+  .ctaband { text-align:center; border-radius:var(--r-xl); padding:clamp(40px,7vw,84px); background:var(--grad-panel); border:1px solid var(--line-strong); box-shadow:var(--glow-violet); }
+
+  /* Feed-style phone item */
+  .feedhdr { padding:32px 14px 12px; }            /* top padding clears the notch */
+  .feedhdr .pill { font-size:.64rem; padding:.32em .75em; white-space:nowrap; }
+  .hero .phone { width:300px; }
+  .lb { padding: 4px 11px 16px; gap:9px; }
+  .lb__row { gap:8px; padding:9px 10px; }
+  .lb__rank { width:18px; }
+  .lb__av { width:30px; height:30px; }
+  .lb__id { flex:1 1 auto; min-width:0; display:flex; flex-direction:column; gap:1px; line-height:1.2; }
+  .lb__name { font-size:.86rem; }
+  .lb__name, .lb__meta { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .lb__score { flex:none; margin-left:6px; font-size:.92rem; }
+</style>
+</head>
+<body class="bg-aurora">
+
+<!-- ===================== NAV ===================== -->
+<header class="nav">
+  <div class="wrap nav__in">
+    <a href="#top" class="logo">ED<span class="you">YOU</span></a>
+    <nav class="nav__links">
+      <a href="#audience">Audience</a>
+      <a href="#reach">Reach</a>
+      <a href="#products">Ad Products</a>
+      <a href="#results">Results</a>
+      <a href="#packages">Packages</a>
+      <a href="#partner" class="btn btn-primary">Become a Launch Partner</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ===================== HERO ===================== -->
+<section class="section hero" id="top">
+  <div class="hero__map"></div>
+  <div class="wrap">
+    <div class="split">
+      <div class="reveal">
+        <span class="eyebrow">The Verified College Creator Economy</span>
+        <h1 class="display display-xl mt" style="margin-top:18px;">
+          REACH THE MOST<br>VALUABLE <span class="grad">GENERATION</span><br>ON EARTH.
+        </h1>
+        <p class="lead mt">
+          EDYOU is the first verified, <b>.edu-only</b> creator network — the safe,
+          measurable, campus-level way to reach Gen Z. Real students. Verified identity.
+          Brand-safe by design.
+        </p>
+        <div class="flex gap wrapf mt-l">
+          <a href="#partner" class="btn btn-primary btn-lg">Become a Launch Partner</a>
+          <a href="#products" class="btn btn-ghost btn-lg">See Ad Products</a>
+        </div>
+        <div class="statbar mt-l">
+          <div class="stat"><span class="stat__num grad tnum">85+</span><span class="stat__label">Florida colleges</span></div>
+          <div class="stat"><span class="stat__num grad tnum">1.2M</span><span class="stat__label">FL students</span></div>
+          <div class="stat"><span class="stat__num grad tnum">20M+</span><span class="stat__label">US college students</span></div>
+          <div class="stat"><span class="stat__num grad tnum">200M+</span><span class="stat__label">Global Gen Z</span></div>
+        </div>
+      </div>
+
+      <div class="reveal" style="display:grid; place-items:center;">
+        <div class="phone">
+          <div class="phone__screen">
+            <div class="feedhdr flex aic jcsb">
+              <span class="logo" style="font-size:1.15rem;">ED<span class="you">YOU</span></span>
+              <span class="pill">Campus Leaderboard</span>
+            </div>
+            <div class="lb">
+              <div class="lb__row"><span class="lb__rank">1</span><span class="lb__av"></span><span class="lb__id"><span class="lb__name">@mia.creates</span><span class="lb__meta">UF · Creator</span></span><span class="lb__score">9,840</span></div>
+              <div class="lb__row"><span class="lb__rank">2</span><span class="lb__av"></span><span class="lb__id"><span class="lb__name">@deon.fit</span><span class="lb__meta">FSU · Beverage</span></span><span class="lb__score">9,210</span></div>
+              <div class="lb__row"><span class="lb__rank">3</span><span class="lb__av"></span><span class="lb__id"><span class="lb__name">@campuskaty</span><span class="lb__meta">UCF · QSR</span></span><span class="lb__score">8,775</span></div>
+              <div class="lb__row"><span class="lb__rank">4</span><span class="lb__av"></span><span class="lb__id"><span class="lb__name">@thejordanp</span><span class="lb__meta">Miami · Apparel</span></span><span class="lb__score">8,140</span></div>
+              <div class="lb__row"><span class="lb__rank">5</span><span class="lb__av"></span><span class="lb__id"><span class="lb__name">@sofia.eats</span><span class="lb__meta">USF · Energy</span></span><span class="lb__score">7,902</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== OPPORTUNITY / WHY GEN Z ===================== -->
+<section class="section" id="reach">
+  <div class="wrap">
+    <div class="center reveal" style="max-width:780px;">
+      <span class="eyebrow">Why Gen Z · Why Now</span>
+      <h2 class="section-title mt" style="margin-top:14px;">THE GENERATION YOU CAN'T BUY YOUR WAY INTO.</h2>
+      <p class="lead mt">Gen Z holds the spending power and sets the culture — but they don't trust ads, and brands can't find the authentic creators who move them.</p>
+    </div>
+
+    <div class="grid g-2 mt-l">
+      <div class="card reveal">
+        <div class="card__ico" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>
+        </div>
+        <h3>80% of brands struggle to find authentic Gen&nbsp;Z creators.</h3>
+        <p>Discovery is manual, vetting is risky, and activation doesn't scale across thousands of student creators on fragmented platforms — TikTok, IG, Discord and Fizz all scattered and short-term.</p>
+      </div>
+      <div class="card reveal">
+        <div class="card__ico" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+        </div>
+        <h3>One verified network beats a dozen disconnected feeds.</h3>
+        <p>EDYOU consolidates campus reach into a single, measurable, brand-safe surface — built for the activations brands actually want to run, with creators they can actually contract.</p>
+      </div>
+    </div>
+
+    <div class="statbar mt-l">
+      <div class="card tile reveal"><div class="stat"><span class="stat__num grad tnum">$360B</span><span class="stat__label">Gen Z spending power (US)</span></div></div>
+      <div class="card tile reveal"><div class="stat"><span class="stat__num grad tnum">93%</span><span class="stat__label">use social every day</span></div></div>
+      <div class="card tile reveal"><div class="stat"><span class="stat__num grad tnum">80%</span><span class="stat__label">trust peers over brands</span></div></div>
+      <div class="card tile reveal"><div class="stat"><span class="stat__num grad tnum">70%</span><span class="stat__label">prefer video content</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== THE AUDIENCE ===================== -->
+<section class="section" id="audience">
+  <div class="wrap">
+    <div class="split">
+      <div class="reveal">
+        <span class="eyebrow">The Audience You Reach</span>
+        <h2 class="section-title mt" style="margin-top:14px;">VERIFIED STUDENTS.<br>ZERO GUESSWORK.</h2>
+        <p class="lead mt">Every creator on EDYOU is a real, <b>.edu-verified</b> college student. No bots, no anonymous accounts, no brand-safety roulette. You always know exactly who you're reaching — and where.</p>
+        <ul class="checks mt-l">
+          <li><b>.edu-verified identity</b> — every account tied to a confirmed college student. No anonymous accounts.</li>
+          <li><b>Campus-level targeting</b> — reach a single school, a state, or a national footprint across 85+ Florida campuses.</li>
+          <li><b>Brand-safe by design</b> — no screenshots, no hate, a moderated, positive-first community.</li>
+          <li><b>Real students, real intent</b> — a network built around being discovered, ranked and paid, not doom-scrolling.</li>
+        </ul>
+      </div>
+      <div class="reveal">
+        <div class="card card--glow">
+          <span class="tag">The Differentiator</span>
+          <h3 class="mt-s" style="font-size:1.35rem;">Verified &amp; brand-safe is not a feature. It's the foundation.</h3>
+          <p class="mt-s">On open platforms, your campaign sits next to anything. On EDYOU, every impression is delivered inside a verified, moderated, student-only environment — the safest place a brand can show up on campus.</p>
+          <div class="grid g-2 mt-l" style="gap:14px;">
+            <div class="stat"><span class="stat__num grad tnum">100%</span><span class="stat__label">.edu-verified creators</span></div>
+            <div class="stat"><span class="stat__num grad tnum">85%</span><span class="stat__label">say EDYOU feels positive &amp; safe</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== AD PRODUCTS ===================== -->
+<section class="section" id="products">
+  <div class="wrap">
+    <div class="center reveal" style="max-width:800px;">
+      <span class="eyebrow">Ad Products &amp; Sponsorship Inventory</span>
+      <h2 class="section-title mt" style="margin-top:14px;">MULTIPLE WAYS IN.<br>ONE VERIFIED NETWORK.</h2>
+      <p class="lead mt">Five ad surfaces, from always-on local activation to flagship national sponsorships — each built to put your brand directly into verified campus culture.</p>
+    </div>
+
+    <div class="grid g-3 mt-l">
+      <!-- 1 -->
+      <article class="card prod reveal">
+        <span class="prod__no">01</span>
+        <div class="card__ico" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-4"/><path d="M9 9v.01M9 12v.01M9 15v.01"/></svg></div>
+        <h3>Franchise Activation Platform</h3>
+        <p>A self-serve merchant portal for multi-location brands: campus-specific deals, local hiring campaigns, creator recruiting and event promotions — switched on store by store.</p>
+        <div class="prod__model"><span class="muted" style="font-size:.85rem;">Illustrative model</span><br><b>500 stores × $199/mo = $1.2M ARR</b> <span class="muted" style="font-size:.85rem;">from one brand</span></div>
+        <div class="prod__for">Ideal for QSR &amp; multi-unit retail</div>
+      </article>
+      <!-- 2 -->
+      <article class="card prod reveal">
+        <span class="prod__no">02</span>
+        <div class="card__ico" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5C7 4 7 9 7 9m11 0h1.5a2.5 2.5 0 0 0 0-5C17 4 17 9 17 9"/><path d="M4 22h16M10 14.66V17a2 2 0 0 1-2 2m8-4.34V17a2 2 0 0 0 2 2M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg></div>
+        <h3>Brand Sponsorships &amp; Creator Challenges</h3>
+        <p>National &amp; regional programs: branded competitions, leaderboards, Top Creator series and campus tours that turn your brand into a movement students compete to join.</p>
+        <div class="prod__model"><span class="muted" style="font-size:.85rem;">Program range</span><br><b>$250K – $1M+</b> <span class="muted" style="font-size:.85rem;">per sponsorship</span></div>
+        <div class="prod__for">Ideal for Beverage &amp; Energy</div>
+      </article>
+      <!-- 3 -->
+      <article class="card prod reveal">
+        <span class="prod__no">03</span>
+        <div class="card__ico" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13A4 4 0 0 1 16 11"/></svg></div>
+        <h3>Creator Marketplace</h3>
+        <p>Hire verified student creators directly. EDYOU facilitates discovery, contracts, payments and reporting end-to-end — so activation scales from one creator to thousands.</p>
+        <div class="prod__model"><span class="muted" style="font-size:.85rem;">Platform fee</span><br><b>15 – 20%</b> <span class="muted" style="font-size:.85rem;">per creator deal</span></div>
+        <div class="prod__for">Ideal for Apparel &amp; CPG</div>
+      </article>
+      <!-- 4 -->
+      <article class="card prod reveal">
+        <span class="prod__no">04</span>
+        <div class="card__ico" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/><path d="m7 9 3 3 5-5"/></svg></div>
+        <h3>In-App Advertising</h3>
+        <p>Premium, highly-targeted placements: sponsored challenges, native feed placement and campus-level geo-targeting — reaching verified students inside a brand-safe feed.</p>
+        <div class="prod__model"><span class="muted" style="font-size:.85rem;">Targeting</span><br><b>Campus · State · National</b></div>
+        <div class="prod__for">Ideal for Tech &amp; Beverage</div>
+      </article>
+      <!-- 5 -->
+      <article class="card prod reveal">
+        <span class="prod__no">05</span>
+        <div class="card__ico" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 2.2 6.6H21l-5.4 4 2 6.4L12 15.5 6.4 19l2-6.4L3 8.6h6.8L12 2Z"/></svg></div>
+        <h3>Premium Subscriptions &amp; Takeovers</h3>
+        <p>The premium creator tier plus flagship brand takeovers and event headline slots — high-visibility, surround-sound moments that own a campus or a season.</p>
+        <div class="prod__model"><span class="muted" style="font-size:.85rem;">Format</span><br><b>Takeovers · Headline sponsor slots</b></div>
+        <div class="prod__for">Ideal for Tech &amp; Apparel</div>
+      </article>
+      <!-- callout -->
+      <article class="card card--glow prod reveal" style="justify-content:center;">
+        <h3 style="font-size:1.3rem;">Mix &amp; match into one program.</h3>
+        <p class="mt-s">Most launch partners combine an always-on franchise or in-app layer with a flagship sponsorship moment. We'll build the right blend for your category and budget.</p>
+        <a href="#partner" class="btn btn-primary mt-l">Request the media kit</a>
+      </article>
+    </div>
+    <p class="note mt">Revenue figures shown are illustrative models, not committed actuals.</p>
+  </div>
+</section>
+
+<!-- ===================== WHY EDYOU vs ALTERNATIVES ===================== -->
+<section class="section" id="vs">
+  <div class="wrap">
+    <div class="center reveal" style="max-width:760px;">
+      <span class="eyebrow">EDYOU vs. The Alternatives</span>
+      <h2 class="section-title mt" style="margin-top:14px;">CAMPUS CULTURE ISN'T A FEED. IT'S A NETWORK.</h2>
+      <p class="lead mt">The open platforms give you reach. EDYOU gives you reach that's verified, targetable, contractable and measurable.</p>
+    </div>
+
+    <div class="card reveal mt-l" style="overflow-x:auto; padding:8px;">
+      <table class="cmp">
+        <thead>
+          <tr>
+            <th>Capability</th>
+            <th class="own">EDYOU</th>
+            <th>TikTok</th>
+            <th>Instagram</th>
+            <th>Discord</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Verified .edu audience</td><td class="own yes">✓</td><td class="no">✗</td><td class="no">✗</td><td class="no">✗</td></tr>
+          <tr><td>Campus-level targeting</td><td class="own yes">✓</td><td class="no">✗</td><td class="no">✗</td><td class="no">✗</td></tr>
+          <tr><td>Built-in creator activation</td><td class="own yes">✓</td><td class="no">✗</td><td class="no">✗</td><td class="no">✗</td></tr>
+          <tr><td>Brand-safe environment</td><td class="own yes">✓</td><td class="no">Partial</td><td class="no">Partial</td><td class="no">✗</td></tr>
+          <tr><td>Measurable campaign ROI</td><td class="own yes">✓</td><td class="no">Partial</td><td class="no">Partial</td><td class="no">✗</td></tr>
+          <tr><td>Built-in creator contracts</td><td class="own yes">✓</td><td class="no">✗</td><td class="no">✗</td><td class="no">✗</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== RESULTS ===================== -->
+<section class="section resultband" id="results">
+  <div class="wrap">
+    <div class="center reveal" style="max-width:760px;">
+      <span class="eyebrow">Measurable Impact · Early Signals</span>
+      <h2 class="section-title mt" style="margin-top:14px;">EARLY NUMBERS. SERIOUS SIGNAL.</h2>
+      <p class="lead mt">From beta partnerships and pilot activations — proof that verified campus reach converts.</p>
+    </div>
+
+    <div class="statbar mt-l">
+      <div class="stat center reveal"><span class="stat__num grad tnum">1.2M+</span><span class="stat__label">impressions in beta partnerships <span class="faint">(beta)</span></span></div>
+      <div class="stat center reveal"><span class="stat__num grad tnum">3.4x</span><span class="stat__label">higher engagement vs. industry avg <span class="faint">(beta)</span></span></div>
+      <div class="stat center reveal"><span class="stat__num grad tnum">85%</span><span class="stat__label">feel EDYOU is positive &amp; safe</span></div>
+      <div class="stat center reveal"><span class="stat__num grad tnum">100+</span><span class="stat__label">brands engaged or in pipeline</span></div>
+    </div>
+
+    <div class="center reveal mt-l" style="margin-top:56px;">
+      <p class="quote" style="margin-inline:auto;">"We don't just run campaigns. We build movements with the next generation."</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== TARGET BRAND CATEGORIES ===================== -->
+<section class="section" id="categories">
+  <div class="wrap">
+    <div class="center reveal" style="max-width:720px;">
+      <span class="eyebrow">Built For Brands Like…</span>
+      <h2 class="section-title mt" style="margin-top:14px;">THE CATEGORIES THAT WIN ON CAMPUS.</h2>
+      <p class="lead mt">If your customer is forming lifelong brand habits in college, EDYOU is where you meet them — verified and at scale.</p>
+    </div>
+
+    <div class="card reveal mt-l">
+      <span class="tag">Target Categories</span>
+      <div class="brandrow mt">
+        <span class="brandchip">Beverage</span>
+        <span class="brandchip">QSR</span>
+        <span class="brandchip">Apparel</span>
+        <span class="brandchip">Tech</span>
+        <span class="brandchip">Energy</span>
+        <span class="brandchip">CPG</span>
+      </div>
+      <hr class="hr mt-l mb">
+      <span class="tag">Illustrative Brands By Category</span>
+      <div class="brandrow mt">
+        <span class="brandchip">Pepsi</span>
+        <span class="brandchip">Domino's</span>
+        <span class="brandchip">American Eagle</span>
+        <span class="brandchip">Red Bull</span>
+        <span class="brandchip">Samsung</span>
+        <span class="brandchip">Liquid I.V.</span>
+        <span class="brandchip">Mountain Dew</span>
+      </div>
+      <p class="note mt-l">Brand names shown are illustrative of target categories and do not imply endorsement or a current partnership.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PACKAGES ===================== -->
+<section class="section" id="packages">
+  <div class="wrap">
+    <div class="center reveal" style="max-width:760px;">
+      <span class="eyebrow">How To Partner</span>
+      <h2 class="section-title mt" style="margin-top:14px;">PICK YOUR LAUNCH LANE.</h2>
+      <p class="lead mt">Three ways to enter the verified college creator economy — from a single-campus pilot to a founding national partnership.</p>
+    </div>
+
+    <div class="grid g-3 mt-l">
+      <article class="card tier reveal">
+        <span class="tag">Tier 01</span>
+        <h3 class="mt-s" style="font-size:1.3rem;">Campus Activation</h3>
+        <div class="tier__price tnum">$25K+</div>
+        <span class="tier__per">starting at · illustrative</span>
+        <ul class="checks">
+          <li>Single-campus or local cluster targeting</li>
+          <li>In-app placements + one creator challenge</li>
+          <li>Verified creator recruiting</li>
+          <li>Campaign performance report</li>
+        </ul>
+        <a href="#partner" class="btn btn-ghost">Request media kit</a>
+      </article>
+
+      <article class="card tier tier--feat reveal">
+        <span class="ribbon">Most Popular</span>
+        <span class="tag">Tier 02</span>
+        <h3 class="mt-s" style="font-size:1.3rem;">Statewide Sponsorship</h3>
+        <div class="tier__price tnum">$250K – $1M</div>
+        <span class="tier__per">program range · illustrative</span>
+        <ul class="checks">
+          <li>Florida-wide reach across 85+ campuses</li>
+          <li>Branded Creator Challenge + leaderboards</li>
+          <li>Top Creator series &amp; campus tour</li>
+          <li>Franchise / multi-unit activation layer</li>
+          <li>Dedicated activation &amp; reporting team</li>
+        </ul>
+        <a href="#partner" class="btn btn-primary">Request media kit</a>
+      </article>
+
+      <article class="card tier reveal">
+        <span class="tag">Tier 03</span>
+        <h3 class="mt-s" style="font-size:1.3rem;">Founding Brand Partner</h3>
+        <div class="tier__price tnum">$1M+</div>
+        <span class="tier__per">custom · illustrative</span>
+        <ul class="checks">
+          <li>Category-exclusive founding status</li>
+          <li>National expansion path (SEC → US)</li>
+          <li>Full ad-product mix + takeovers</li>
+          <li>Co-built flagship competition</li>
+          <li>Roadmap input &amp; first-look inventory</li>
+        </ul>
+        <a href="#partner" class="btn btn-ghost">Request media kit</a>
+      </article>
+    </div>
+    <p class="note mt">Pricing shown is illustrative of program ranges, not a published rate card.</p>
+  </div>
+</section>
+
+<!-- ===================== FINAL CTA ===================== -->
+<section class="section" id="partner">
+  <div class="wrap">
+    <div class="ctaband reveal">
+      <span class="eyebrow" style="justify-content:center;">Florida, 2026</span>
+      <h2 class="display display-lg mt" style="margin-top:16px;">BECOME A<br>LAUNCH PARTNER.</h2>
+      <p class="lead mt center" style="margin-top:18px;">Get the media kit, see the inventory, and lock your category before EDYOU goes app-wide across 85+ Florida campuses.</p>
+      <div class="flex gap wrapf mt-l" style="justify-content:center;">
+        <a href="mailto:david@edyouapp.com" class="btn btn-primary btn-lg">Request the media kit</a>
+        <a href="mailto:david@edyouapp.com" class="btn btn-ghost btn-lg">david@edyouapp.com</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__grid">
+      <div style="max-width:34ch;">
+        <a href="#top" class="logo">ED<span class="you">YOU</span></a>
+        <p class="note mt-s">The Verified College Creator Economy. The safe, measurable way for brands to reach Gen Z on campus.</p>
+      </div>
+      <nav class="flex gap wrapf" style="gap:14px 28px;">
+        <a href="#audience">Audience</a>
+        <a href="#reach">Reach</a>
+        <a href="#products">Ad Products</a>
+        <a href="#results">Results</a>
+        <a href="#packages">Packages</a>
+        <a href="mailto:david@edyouapp.com">Contact</a>
+      </nav>
+    </div>
+    <hr class="hr mt-l mb">
+    <p class="note">Brand names shown are illustrative of target categories and do not imply endorsement or a current partnership.</p>
+    <p class="note mt-s">© 2026 EDYOU · edyou.com · david@edyouapp.com</p>
+  </div>
+</footer>
+
+<script>
+  // Reveal-on-scroll
+  (function () {
+    var els = document.querySelectorAll('.reveal');
+    if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('in'); }); return; }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+    els.forEach(function (e) { io.observe(e); });
+  })();
+
+  // Optional animated count-up on hero stat numbers
+  (function () {
+    var nums = document.querySelectorAll('.hero .stat__num');
+    function animate(el) {
+      var raw = el.textContent.trim();
+      var m = raw.match(/^([\d.]+)(.*)$/);
+      if (!m) return;
+      var target = parseFloat(m[1]), suffix = m[2], dur = 1100, t0 = null;
+      function step(ts) {
+        if (!t0) t0 = ts;
+        var p = Math.min((ts - t0) / dur, 1);
+        var eased = 1 - Math.pow(1 - p, 3);
+        var val = target * eased;
+        el.textContent = (target % 1 ? val.toFixed(1) : Math.round(val)) + suffix;
+        if (p < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    }
+    if (!('IntersectionObserver' in window)) return;
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { animate(en.target); io.unobserve(en.target); } });
+    }, { threshold: 0.6 });
+    nums.forEach(function (n) { io.observe(n); });
+  })();
+</script>
+</body>
+</html>
