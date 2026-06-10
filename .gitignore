@@ -5,3 +5,4 @@ serve.py
 node_modules/
 .vercel/
 assets/img/
+.vercel

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EDYOU — Sponsor & Investor Suite</title>
+<meta name="description" content="EDYOU — The Verified College Creator Economy. Sponsor marketing site, investment deck, and templated brand proposal.">
+<link rel="stylesheet" href="assets/brand.css">
+</head>
+<body class="bg-aurora">
+
+  <header class="nav">
+    <div class="wrap nav__in">
+      <a href="index.html" class="logo">ED<span class="you">YOU</span></a>
+      <nav class="nav__links">
+        <a href="sponsors.html">Sponsor Site</a>
+        <a href="deck.html">Investor Deck</a>
+        <a href="proposal.html">Brand Proposal</a>
+        <a href="mailto:david@edyouapp.com" class="btn btn-primary">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="wrap">
+      <div class="center reveal">
+        <span class="pill">The Verified College Creator Economy</span>
+        <h1 class="display display-xl mt" style="max-width:16ch;margin-inline:auto;">
+          THE <span class="grad">EDYOU</span> GROWTH SUITE
+        </h1>
+        <p class="lead mt center">
+          One brand. Three instruments for capital and demand — a sponsor-facing marketing
+          site, an investor deck, and a clone-for-any-brand proposal template. Built on one
+          design system. Florida, 2026.
+        </p>
+      </div>
+
+      <div class="statbar mt-l reveal" style="max-width:880px;margin-inline:auto;">
+        <div class="stat center"><span class="stat__num grad tnum">85+</span><span class="stat__label">FL colleges</span></div>
+        <div class="stat center"><span class="stat__num grad tnum">1.2M</span><span class="stat__label">FL students</span></div>
+        <div class="stat center"><span class="stat__num grad tnum">20M+</span><span class="stat__label">US students</span></div>
+        <div class="stat center"><span class="stat__num grad tnum">200M+</span><span class="stat__label">Gen Z globally</span></div>
+      </div>
+
+      <div class="grid g-3 mt-l">
+
+        <a href="sponsors.html" class="card reveal">
+          <div class="card__ico" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l19-9-9 19-2-8-8-2z"/></svg>
+          </div>
+          <span class="tag">01 · Demand</span>
+          <h3 class="mt-s">Sponsor &amp; Advertiser Site</h3>
+          <p>The public pitch to brands and agencies — audience, reach, ad products, ROI, and
+             partnership packages. The front door for sponsorship revenue.</p>
+          <span class="btn btn-ghost mt">Open site →</span>
+        </a>
+
+        <a href="deck.html" class="card card--glow reveal">
+          <div class="card__ico" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-6"/></svg>
+          </div>
+          <span class="tag">02 · Capital</span>
+          <h3 class="mt-s">Investment Deck</h3>
+          <p>Keyboard-navigable, print-to-PDF investor deck. Problem, market, revenue engine,
+             traction, and the ask — $500K–$750K at $5M pre-money.</p>
+          <span class="btn btn-primary mt">Present deck →</span>
+        </a>
+
+        <a href="proposal.html" class="card reveal">
+          <div class="card__ico" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
+          </div>
+          <span class="tag">03 · Replicable</span>
+          <h3 class="mt-s">Templated Brand Proposal</h3>
+          <p>The Pepsi concept generalized. Swap <code>{{BRAND}}</code> placeholders and one
+             accent color to spin up a sendable proposal for any brand in minutes.</p>
+          <span class="btn btn-ghost mt">Open template →</span>
+        </a>
+
+      </div>
+
+      <p class="note center mt-l" style="max-width:70ch;margin-inline:auto;">
+        Brand names used across this suite are illustrative of target categories and do not
+        imply endorsement or a current partnership. Investor materials are confidential and for
+        discussion purposes only.
+      </p>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot__grid">
+      <div>
+        <a href="index.html" class="logo">ED<span class="you">YOU</span></a>
+        <p class="note mt-s">The Verified College Creator Economy · Florida 2026</p>
+      </div>
+      <div class="flex gap wrapf">
+        <a href="sponsors.html">Sponsor Site</a>
+        <a href="deck.html">Investor Deck</a>
+        <a href="proposal.html">Brand Proposal</a>
+        <a href="mailto:david@edyouapp.com">david@edyouapp.com</a>
+      </div>
+    </div>
+    <div class="wrap"><p class="note mt-l">© 2026 EDYOU. All rights reserved.</p></div>
+  </footer>
+
+  <script>
+    const io = new IntersectionObserver((es)=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.12});
+    document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+  </script>
+</body>
+</html>
